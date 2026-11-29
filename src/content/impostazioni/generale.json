@@ -23,8 +23,10 @@
     }
   },
   "messaggioOrdine": "Buongiorno, sono interessata/o a questo prodotto: {nome}, codice {codice}.\nQuantità: {quantita}\nPrezzo totale: {totale}\nÈ disponibile? Grazie!",
+  "messaggioOrdinazione": "Buongiorno, vorrei ordinare questo prodotto (su ordinazione): {nome}, codice {codice}.\nQuantità: {quantita}\nPrezzo totale: {totale}\nQuali sono i tempi? Grazie!",
   "messaggioNonDisponibile": "Buongiorno, ho visto il prodotto {nome}, codice {codice}. Sarà di nuovo disponibile?",
   "messaggioContatto": "Buongiorno, vorrei avere informazioni sulle creazioni di Intrecci d’Essenze.",
   "notaPagamento": "Il pagamento non avviene sul sito: lo concordi direttamente con {creatrice} su WhatsApp.",
-  "storiaVisibile": false
+  "storiaVisibile": false,
+  "tempiOrdinazione": "2–3 giorni"
 }

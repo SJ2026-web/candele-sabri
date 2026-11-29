@@ -2,7 +2,7 @@
 // Riquadro d'ordine: quantità, prezzo totale e pulsante WhatsApp verso la creatrice del prodotto.
 // Senza JavaScript il pulsante funziona comunque (quantità 1).
 import Icon from './Icon.astro';
-import { type Prodotto, settings, linkWhatsApp, numeroWhatsApp, messaggioOrdine, formatPrezzo, nomeCreatrice } from '../lib/site';
+import { type Prodotto, settings, linkWhatsApp, numeroWhatsApp, messaggioOrdine, modelloMessaggio, formatPrezzo, nomeCreatrice } from '../lib/site';
 interface Props { p: Prodotto }
 const { p } = Astro.props;
 const numero = numeroWhatsApp(p.creatrice);
@@ -15,7 +15,7 @@ const nota = ((settings as any).notaPagamento || '').replace('{creatrice}', nome
   data-prezzo={p.prezzo ?? ''}
   data-nome={p.nome}
   data-codice={p.codice || '—'}
-  data-modello={settings.messaggioOrdine}
+  data-modello={modelloMessaggio(p)}
 >
   {p.disponibile && (
     <div class="ob__row">

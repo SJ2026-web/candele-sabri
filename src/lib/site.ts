@@ -48,7 +48,9 @@ export interface Prodotto {
   prezzo: number | null;
   descrizione: string;
   foto: { immagine: string; alt?: string }[];
+  /** disponibile = si può ordinare (pronto o su ordinazione) */
   disponibile: boolean;
+  stato: 'disponibile' | 'ordinazione' | 'esaurito';
   nuovo: boolean;
   pubblicato: boolean;
   archiviato: boolean;
@@ -75,7 +77,8 @@ const tutti: Prodotto[] = Object.entries(files).map(([path, mod]) => {
     prezzo: num(d.prezzo),
     descrizione: String(d.descrizione || ''),
     foto: (Array.isArray(d.foto) ? d.foto : []).filter((f: any) => f && f.immagine),
-    disponibile: d.disponibile !== false,
+    stato: (['disponibile', 'ordinazione', 'esaurito'].includes(d.disponibilita) ? d.disponibilita : d.disponibile === false ? 'esaurito' : 'disponibile') as Prodotto['stato'],
+    disponibile: d.disponibilita ? d.disponibilita !== 'esaurito' : d.disponibile !== false,
     nuovo: !!d.nuovo,
     pubblicato: d.pubblicato !== false,
     archiviato: !!d.archiviato,
@@ -125,8 +128,20 @@ export const linkWhatsApp = (id: CreatriceId, testo: string) => {
 export const formatTotale = (prezzo: number | null, quantita: number) =>
   prezzo === null ? 'da comunicare' : quantita > 1 ? `${formatPrezzo(prezzo * quantita)} (${quantita} × ${formatPrezzo(prezzo)})` : formatPrezzo(prezzo);
 
+/** Etichetta di disponibilità mostrata sul sito. */
+export const tempiOrdinazione = (settings as any).tempiOrdinazione || '';
+export const etichettaStato = (p: Prodotto, lunga = false) =>
+  p.stato === 'ordinazione'
+    ? lunga && tempiOrdinazione ? `Su ordinazione · pronto in ${tempiOrdinazione}` : 'Su ordinazione'
+    : p.stato === 'esaurito' ? (lunga ? 'Al momento non disponibile' : 'Non disponibile') : 'Disponibile';
+
+export const modelloMessaggio = (p: Prodotto): string =>
+  p.stato === 'esaurito' ? settings.messaggioNonDisponibile
+  : p.stato === 'ordinazione' ? ((settings as any).messaggioOrdinazione || settings.messaggioOrdine)
+  : settings.messaggioOrdine;
+
 export const messaggioOrdine = (p: Prodotto, quantita = 1) => {
-  const modello = p.disponibile ? settings.messaggioOrdine : settings.messaggioNonDisponibile;
+  const modello = modelloMessaggio(p);
   return modello
     .replaceAll('{nome}', p.nome)
     .replaceAll('{codice}', p.codice || '—')

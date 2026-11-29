@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { type Prodotto, urlProdotto, formatPrezzo, nomeCreatrice, categoriaById } from '../lib/site';
+import { type Prodotto, urlProdotto, formatPrezzo, nomeCreatrice, categoriaById, etichettaStato } from '../lib/site';
 interface Props { p: Prodotto }
 const { p } = Astro.props;
 const foto = p.foto[0];
@@ -20,7 +20,7 @@ const cat = categoriaById(p.categoria)!;
     {p.profumazione && p.profumazione !== p.nome && <p class="card__scent">{p.profumazione}</p>}
     <div class="card__meta">
       <span class="card__price">{formatPrezzo(p.prezzo)}</span>
-      <span class:list={['card__av', !p.disponibile && 'is-off']}>{p.disponibile ? 'Disponibile' : 'Non disponibile'}</span>
+      <span class:list={['card__av', p.stato === 'esaurito' && 'is-off', p.stato === 'ordinazione' && 'is-order']}>{etichettaStato(p)}</span>
     </div>
     <p class="card__by">di {nomeCreatrice(p.creatrice)}</p>
   </div>
@@ -43,6 +43,8 @@ const cat = categoriaById(p.categoria)!;
   .card__price { font-weight: 500; color: var(--inchiostro); font-size: 0.98rem; }
   .card__av { font-size: 0.78rem; color: var(--salvia-scuro); display: inline-flex; align-items: center; gap: 0.35rem; }
   .card__av::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--salvia); }
+  .card__av.is-order { color: var(--malva); }
+  .card__av.is-order::before { background: var(--rosa); }
   .card__av.is-off { color: #9a8a90; }
   .card__av.is-off::before { background: #cfc4c7; }
   .card__by { font-size: 0.8rem; color: #8d7b83; margin: 0.45rem 0 0; }

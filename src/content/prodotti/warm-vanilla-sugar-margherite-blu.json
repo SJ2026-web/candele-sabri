@@ -8,13 +8,13 @@
   "peso": 15,
   "prezzo": 1.5,
   "descrizione": "Una fragranza alla vaniglia inebriante e avvolgente, dove le delicate note di orchidea bianca e zucchero scintillante si fondono con il gelsomino, la fava tonka e il cocco, su un fondo goloso di vaniglia, fave di cacao e cremoso legno di sandalo.\n\n100% cera di soia. Ideale per bruciatori di essenze. Fragranza intensa e avvolgente. Profumazione dolce, calda e gourmand.",
+  "disponibilita": "disponibile",
   "foto": [
     {
       "immagine": "/images/prodotti/warm-vanilla-sugar-margherite-blu-1.webp",
       "alt": "Wax melt in cera di soia a forma di margherita, petali blu e cuore azzurro"
     }
   ],
-  "disponibile": true,
   "nuovo": true,
   "pubblicato": true,
   "archiviato": false,

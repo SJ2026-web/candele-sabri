@@ -8,13 +8,13 @@
   "peso": 120,
   "prezzo": 14,
   "descrizione": "Le note dolci della vaniglia si incontrano con gli aromi dei paesi lontani. La fragranza ha un profumo intenso, persistente e affascinante.\n\nFragranza cruelty free, non OGM, priva di parabeni, adatta per uso vegano.",
+  "disponibilita": "disponibile",
   "foto": [
     {
       "immagine": "/images/prodotti/vaniglia-patchouli-1.webp",
       "alt": "Candela in cera di soia in vasetto bianco con fiori rosa e perline decorative"
     }
   ],
-  "disponibile": true,
   "nuovo": true,
   "pubblicato": true,
   "archiviato": false,
