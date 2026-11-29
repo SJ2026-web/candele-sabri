@@ -1,0 +1,23 @@
+{
+  "nome": "Orange Cinnamon",
+  "categoria": "cere",
+  "creatrice": "sabrina",
+  "codice": "S-WAX-011",
+  "profumazione": "Orange Cinnamon",
+  "note": "Testa: arancia. Fondo: cannella, noce moscata, chiodi di garofano.",
+  "peso": null,
+  "prezzo": null,
+  "descrizione": "Una delle fragranze più amate delle feste. Note di testa di arancia si fondono con una base calda e speziata di cannella, noce moscata e chiodi di garofano.\n\nIl profumo avvolgente dell’arancia incontra le calde note di cannella, noce moscata e chiodi di garofano.",
+  "foto": [
+    {
+      "immagine": "/images/prodotti/orange-cinnamon-1.webp",
+      "alt": "Wax melt in cera di soia a forma di fiore, color arancione decorato con fiorellini bianchi, nella confezione trasparente"
+    }
+  ],
+  "disponibile": true,
+  "nuovo": true,
+  "pubblicato": true,
+  "archiviato": false,
+  "avvertenze": "",
+  "ordine": 30
+}
