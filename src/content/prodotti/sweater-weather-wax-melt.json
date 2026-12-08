@@ -1,0 +1,24 @@
+{
+  "nome": "Sweater Weather – wax melt",
+  "categoria": "cere",
+  "creatrice": "daniela",
+  "codice": "D-WAX-004",
+  "profumazione": "Sweater Weather",
+  "note": "Testa: agrumi, mela, arancia. Cuore: gelsomino, orchidea, mughetto. Fondo: sandalo, muschio bianco, ambra, legni bianchi.",
+  "peso": 40,
+  "prezzo": null,
+  "descrizione": "Una fragranza avvolgente con note di testa fruttate di agrumi, mela e arancia. Note di cuore orientali e floreali di gelsomino, orchidea e mughetto. Note di fondo legnose di sandalo, muschio bianco, ambra e legni bianchi.\n\nConfezione in busta, 40 g.",
+  "disponibilita": "disponibile",
+  "quantita": 2,
+  "foto": [
+    {
+      "immagine": "/images/prodotti/sweater-weather-wax-melt-1.webp",
+      "alt": "Wax melt Sweater Weather a forma di ghianda e foglia d'acero arancio in busta olografica con etichetta Intrecci d'Essenze"
+    }
+  ],
+  "nuovo": true,
+  "pubblicato": true,
+  "archiviato": false,
+  "avvertenze": "",
+  "ordine": 315
+}
