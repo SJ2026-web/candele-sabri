@@ -1,0 +1,24 @@
+{
+  "nome": "Cosy Cardigan – vasetto 60 g",
+  "categoria": "candele",
+  "creatrice": "daniela",
+  "codice": "D-CAN-007",
+  "profumazione": "Cosy Cardigan",
+  "note": "",
+  "peso": 60,
+  "prezzo": 8.5,
+  "descrizione": "Un profumo davvero avvolgente e rilassante.\n\nIl prezzo si riferisce a una candela da 60 g, in vasetto di vetro con coperchio in legno.",
+  "disponibilita": "disponibile",
+  "quantita": 3,
+  "foto": [
+    {
+      "immagine": "/images/prodotti/cosy-cardigan-60g-1.webp",
+      "alt": "Tre candele Cosy Cardigan in cera di soia rosa in vasetti di vetro con coperchio in legno"
+    }
+  ],
+  "nuovo": true,
+  "pubblicato": true,
+  "archiviato": false,
+  "avvertenze": "",
+  "ordine": 335
+}
