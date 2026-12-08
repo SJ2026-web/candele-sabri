@@ -1,0 +1,24 @@
+{
+  "nome": "Cuore di lavanda",
+  "categoria": "cere",
+  "creatrice": "sabrina",
+  "codice": "S-WAX-015",
+  "profumazione": "Lavanda",
+  "note": "Lavanda.",
+  "peso": 75,
+  "prezzo": 7.5,
+  "descrizione": "Lavanda.\n\nVenduta in scatola da 3 cuori, 75 g in totale.",
+  "disponibilita": "disponibile",
+  "quantita": 3,
+  "foto": [
+    {
+      "immagine": "/images/prodotti/cuore-di-lavanda-1.webp",
+      "alt": "Scatola rossa con finestra a cuore contenente 3 wax melt a forma di cuore color lilla"
+    }
+  ],
+  "nuovo": true,
+  "pubblicato": true,
+  "archiviato": false,
+  "avvertenze": "",
+  "ordine": 34
+}
