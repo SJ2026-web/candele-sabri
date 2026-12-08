@@ -1,0 +1,24 @@
+{
+  "nome": "Legno di Oud",
+  "categoria": "cere",
+  "creatrice": "daniela",
+  "codice": "D-WAX-005",
+  "profumazione": "Legno di Oud",
+  "note": "Testa: cardamomo, cedro marocchino. Cuore: oud, legno di cashmere. Fondo: muschio, ambra.",
+  "peso": 40,
+  "prezzo": 4.2,
+  "descrizione": "Questa fragranza si apre con note speziate di cardamomo e cedro marocchino, lasciando spazio a un cuore ricco di oud e legno di cashmere, per concludersi con un fondo intenso di muschio e ambra, evocando un viaggio olfattivo in un rigoglioso e maestoso giardino orientale.\n\nConfezione in busta, 40 g.",
+  "disponibilita": "disponibile",
+  "quantita": 3,
+  "foto": [
+    {
+      "immagine": "/images/prodotti/legno-di-oud-1.webp",
+      "alt": "Wax melt Legno di Oud a forma di ghianda e zucca dorate in busta olografica con etichetta Intrecci d'Essenze"
+    }
+  ],
+  "nuovo": true,
+  "pubblicato": true,
+  "archiviato": false,
+  "avvertenze": "",
+  "ordine": 325
+}
