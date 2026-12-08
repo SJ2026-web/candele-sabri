@@ -1,0 +1,23 @@
+{
+  "nome": "Set regalo con tre margherite",
+  "categoria": "regalo",
+  "creatrice": "sabrina",
+  "codice": "S-REG-003",
+  "profumazione": "A scelta tra le fragranze del sito",
+  "note": "",
+  "peso": null,
+  "prezzo": 14,
+  "descrizione": "Informazioni sul set regalo\n\nLe immagini sono puramente indicative e rappresentano un esempio di come viene presentato il set regalo. L'ordine lo manteniamo il più possibile simile alla foto.\n\nIl modello del diffusore può variare in base alla disponibilità del momento. Le fragranze delle margherite sono selezionabili tra quelle presenti sul sito, secondo disponibilità.\n\nVi invitiamo a contattarci prima dell’acquisto per conoscere i modelli del diffusore.\n\nOgni confezione viene preparata con cura e attenzione ai dettagli, per rendere ogni regalo speciale e unico.\n\nContenuto del set: un diffusore e tre margherite in busta.",
+  "disponibilita": "disponibile",
+  "foto": [
+    {
+      "immagine": "/images/prodotti/set-regalo-tre-margherite-1.webp",
+      "alt": "Confezione regalo con sacchetto pesca: diffusore nero a calderone con lumino e tre margherite di cera in busta olografica"
+    }
+  ],
+  "nuovo": true,
+  "pubblicato": true,
+  "archiviato": false,
+  "avvertenze": "",
+  "ordine": 42
+}
