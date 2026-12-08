@@ -103,7 +103,8 @@ export const storiaVisibile = (settings as any).storiaVisibile !== false;
 /** Prodotti visibili sul sito: pubblicati, non archiviati, di una creatrice attiva (in anteprima anche le bozze). */
 export const prodotti: Prodotto[] = tutti
   .filter((p) => !p.archiviato && (p.pubblicato || ANTEPRIMA) && creatriceAttiva(p.creatrice) && categoriaById(p.categoria))
-  .sort((a, b) => (a.ordine ?? 9999) - (b.ordine ?? 9999) || a.nome.localeCompare(b.nome, 'it'));
+  // Le creazioni più nuove (numero d'ordine più alto) compaiono per prime.
+  .sort((a, b) => (b.ordine ?? 0) - (a.ordine ?? 0) || a.nome.localeCompare(b.nome, 'it'));
 
 export const prodottiDi = (cat: CategoriaId) => prodotti.filter((p) => p.categoria === cat);
 

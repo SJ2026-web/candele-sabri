@@ -89,7 +89,7 @@ export const GET: APIRoute = () => {
           f('pubblicato', { label: 'Pubblicato sul sito', widget: 'boolean', default: true, hint: 'Spento = bozza, non visibile.' }),
           f('archiviato', { label: 'Archiviato (non più in vendita)', widget: 'boolean', default: false, required: false }),
           f('avvertenze', TX('Avvertenze di sicurezza (facoltative)', { required: false, hint: 'Separate dalla descrizione. Inserire solo testi verificati con la documentazione delle fragranze.' })),
-          f('ordine', { label: 'Ordine nel catalogo (numero più basso = prima)', widget: 'number', value_type: 'int', required: false }),
+          f('ordine', { label: 'Ordine nel catalogo (numero più alto = prima)', widget: 'number', value_type: 'int', required: false }),
         ],
       },
       {
