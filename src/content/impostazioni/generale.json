@@ -19,7 +19,7 @@
     "daniela": {
       "nome": "Daniela",
       "whatsapp": "",
-      "attiva": false
+      "attiva": true
     }
   },
   "messaggioOrdine": "Buongiorno, sono interessata/o a questo prodotto: {nome}, codice {codice}.\nQuantità: {quantita}\nPrezzo totale: {totale}\nÈ disponibile? Grazie!",
