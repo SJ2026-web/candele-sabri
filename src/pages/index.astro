@@ -7,7 +7,10 @@ import WhatsAppButton from '../components/WhatsAppButton.astro';
 import home from '../content/pagine/home.json';
 import { prodotti, settings, instagramUrl, storiaVisibile, creatriciAttive } from '../lib/site';
 
-const nuovi = (prodotti.filter((p) => p.nuovo).length ? prodotti.filter((p) => p.nuovo) : prodotti).slice(0, 8);
+// Le creazioni aggiunte per ultime (numero d'ordine più alto) compaiono per prime.
+const nuovi = [...(prodotti.filter((p) => p.nuovo).length ? prodotti.filter((p) => p.nuovo) : prodotti)]
+  .sort((a, b) => (b.ordine ?? 0) - (a.ordine ?? 0))
+  .slice(0, 8);
 const ld = { '@context': 'https://schema.org', '@type': 'WebSite', name: settings.nomeMarchio, url: new URL('/', Astro.site).href, inLanguage: 'it-CH' };
 ---
 <Base title={home.seoTitle} description={home.seoDescription} jsonLd={ld}>
