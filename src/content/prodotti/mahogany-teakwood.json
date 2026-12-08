@@ -1,0 +1,24 @@
+{
+  "nome": "Mahogany Teakwood",
+  "categoria": "cere",
+  "creatrice": "daniela",
+  "codice": "D-WAX-003",
+  "profumazione": "Mahogany Teakwood",
+  "note": "Testa: limone, bergamotto, note ozoniche. Cuore: rosmarino, ananas. Fondo: legno di cedro, ambra.",
+  "peso": 45,
+  "prezzo": 4.5,
+  "descrizione": "Un classico senza tempo in cui le note legnose creano l’atmosfera, incentrata sul morbido legno di cedro. Le note fruttate di limone e bergamotto sono rinfrescate da sfumature ozoniche che conducono a un misterioso duetto di rosmarino e ananas. Nel finale, alle note avvolgenti del legno di cedro si unisce l’aroma avvolgente dell’ambra profonda.",
+  "disponibilita": "disponibile",
+  "quantita": 3,
+  "foto": [
+    {
+      "immagine": "/images/prodotti/mahogany-teakwood-1.webp",
+      "alt": "Wax melt Mahogany Teakwood in blister con etichetta Intrecci d'Essenze e quadretti LOVE color mogano"
+    }
+  ],
+  "nuovo": true,
+  "pubblicato": true,
+  "archiviato": false,
+  "avvertenze": "",
+  "ordine": 395
+}
