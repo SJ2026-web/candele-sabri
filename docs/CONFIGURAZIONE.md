@@ -49,7 +49,3 @@ Registrare il dominio (circa 10–20 CHF/anno) → Cloudflare Pages → **Custom
 - Dati legali del venditore (in Svizzera un sito commerciale deve indicare nome, indirizzo ed email).
 - Condizioni di spedizione e pagamento (TWINT commercianti / Revolut Pro, incassi separati per ciascuna creatrice).
 - Verifica delle etichette e delle avvertenze (CLP, allergeni, schede di sicurezza) con la documentazione delle fragranze.
-
-## Prodotto di esempio
-
-`src/content/prodotti/winter-wonderland.json` contiene l’esempio del brief come **bozza** (non pubblicato, prezzo vuoto). Verificare i dati, aggiungere la foto e attivare “Pubblicato”, oppure eliminarlo.
