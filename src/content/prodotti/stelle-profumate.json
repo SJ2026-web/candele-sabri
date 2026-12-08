@@ -1,0 +1,27 @@
+{
+  "nome": "Stelle profumate",
+  "categoria": "cere",
+  "creatrice": "sabrina",
+  "codice": "S-WAX-014",
+  "profumazione": "Forest berries",
+  "note": "Frutti di bosco.",
+  "peso": 40,
+  "prezzo": 4,
+  "descrizione": "Frutti di bosco.\n\nVendute in busta da 2 stelle, 40 g in totale.",
+  "disponibilita": "disponibile",
+  "foto": [
+    {
+      "immagine": "/images/prodotti/stelle-profumate-1.webp",
+      "alt": "Wax melt in cera di soia a forma di stella, color rosso con glitter"
+    },
+    {
+      "immagine": "/images/prodotti/stelle-profumate-2.webp",
+      "alt": "Busta bianca olografica con 2 wax melt a stella rossi"
+    }
+  ],
+  "nuovo": true,
+  "pubblicato": true,
+  "archiviato": false,
+  "avvertenze": "",
+  "ordine": 33
+}
