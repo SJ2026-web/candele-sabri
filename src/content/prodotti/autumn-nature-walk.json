@@ -1,0 +1,24 @@
+{
+  "nome": "Autumn Nature Walk",
+  "categoria": "cere",
+  "creatrice": "daniela",
+  "codice": "D-WAX-001",
+  "profumazione": "Autumn Nature Walk",
+  "note": "Foglie verdi, legni pregiati, erbe fresche.",
+  "peso": 45,
+  "prezzo": 4.5,
+  "descrizione": "Una fragranza erbacea e legnosa, rinvigorente, che ricorda una passeggiata autunnale, con note di foglie verdi, legni pregiati ed erbe fresche.",
+  "disponibilita": "disponibile",
+  "quantita": 1,
+  "foto": [
+    {
+      "immagine": "/images/prodotti/autumn-nature-walk-1.webp",
+      "alt": "Wax melt Autumn Nature Walk in blister con etichetta Intrecci d'Essenze e quadretti LOVE color arancio"
+    }
+  ],
+  "nuovo": true,
+  "pubblicato": true,
+  "archiviato": false,
+  "avvertenze": "",
+  "ordine": 345
+}
