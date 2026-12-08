@@ -1,5 +1,5 @@
 // Configurazione del pannello /admin (Sveltia CMS), generata durante la build.
-// Il formato JSON è YAML valido. Variabili (Cloudflare Pages → Settings → Variables):
+// Il formato JSON è YAML valido. Variabili (Vercel → Settings → Environment Variables):
 //   CMS_GITHUB_REPO   predefinito "SJ2026-web/candele-sabri"
 //   CMS_GITHUB_BRANCH predefinito "main"
 //   SITE_URL          dominio del sito; serve per il login GitHub tramite /api/auth
