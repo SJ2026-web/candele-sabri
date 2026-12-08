@@ -2,33 +2,34 @@
 
 Nulla viene acquistato o pubblicato senza approvazione.
 
-## 1. Cloudflare Pages (gratuito)
+## 1. Vercel
 
-1. dash.cloudflare.com → **Workers & Pages → Create → Pages → Connect to Git** → repository `SJ2026-web/candele-sabri`.
-2. Impostazioni di build:
-   - Framework preset: **Astro**
-   - Build command: `npm run build`
-   - Build output directory: `dist`
-   - Variabile `NODE_VERSION` = `22`
-3. Ogni push su `main` pubblica il sito in automatico.
+1. vercel.com → **Add New… → Project** → importa il repository `SJ2026-web/candele-sabri`
+   (se non compare: “Adjust GitHub App Permissions” e aggiungi il repository).
+2. Framework: **Astro** (rilevato da solo). Build command e output: lasciare i valori proposti.
+3. **Deploy**. Ogni push su `main` pubblica il sito in automatico.
 
-## 2. Login del pannello `/admin`
+Nota: il piano Hobby di Vercel è per uso non commerciale; per un sito che vende serve il piano Pro.
 
-**Subito, senza configurazioni:** nella schermata del pannello scegli *Sign in using Access Token* e incolla un *Fine-grained personal access token* GitHub (GitHub → Settings → Developer settings → Personal access tokens) con permesso **Contents: Read and write** limitato al solo repository `candele-sabri`. Su iPhone il token si salva nel portachiavi.
+## 2. Dominio intreccidessenze.com (acquistato su Vercel)
 
-**Login con il pulsante GitHub (consigliato a regime):**
+Progetto → **Settings → Domains** → aggiungi `intreccidessenze.com` e `www.intreccidessenze.com`
+(Vercel propone di reindirizzare uno sull’altro: scegliere **www** come principale).
+
+Poi **Settings → Environment Variables**: `SITE_URL` = `https://www.intreccidessenze.com` e rifare il deploy.
+
+## 3. Login del pannello `/admin`
+
+**Subito, senza configurazioni:** nella schermata del pannello scegli *Sign in using Access Token* e incolla un *Fine-grained personal access token* GitHub con permesso **Contents: Read and write** limitato al repository `candele-sabri`.
+
+**Login con il pulsante GitHub:**
 1. GitHub → Settings → Developer settings → **OAuth Apps → New OAuth App**
-   - Homepage URL: l’indirizzo del sito
-   - Authorization callback URL: `https://<indirizzo-del-sito>/api/callback`
-2. Su Cloudflare Pages → Settings → Variables:
-   - `GITHUB_OAUTH_CLIENT_ID`, `GITHUB_OAUTH_CLIENT_SECRET` (secret)
-   - `CMS_ALLOWED_USERS` = `SJ2026-web` (altri utenti separati da virgola)
-   - `SITE_URL` = indirizzo del sito, es. `https://intrecci-dessenze.pages.dev`
-3. Rifai il deploy.
-
-## 3. Dominio .ch (quando approvato)
-
-Registrare il dominio (circa 10–20 CHF/anno) → Cloudflare Pages → **Custom domains**. Poi aggiornare `SITE_URL`, la Homepage e la Callback dell’OAuth App, e inviare `/sitemap.xml` a Google Search Console.
+   - Homepage URL: `https://www.intreccidessenze.com`
+   - Authorization callback URL: `https://www.intreccidessenze.com/api/callback`
+2. Vercel → Settings → Environment Variables:
+   - `GITHUB_OAUTH_CLIENT_ID`, `GITHUB_OAUTH_CLIENT_SECRET`
+   - `CMS_ALLOWED_USERS` = `SJ2026-web,intrecci2`
+3. Rifare il deploy.
 
 ## Da completare (campi già pronti nel pannello)
 

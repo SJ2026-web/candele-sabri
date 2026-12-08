@@ -5,7 +5,7 @@ Catalogo online di **Intrecci d’Essenze** – *Creazioni in cera di soia* (Sab
 - **Tecnologia:** Astro (pagine HTML statiche, veloci e leggere)
 - **Lingua:** italiano (struttura pronta per aggiungere altre lingue in futuro)
 - **Pannello di gestione:** Sveltia CMS su `/admin`, utilizzabile da iPhone, login con GitHub
-- **Hosting:** GitHub + Cloudflare Pages
+- **Hosting:** GitHub + Vercel, dominio intreccidessenze.com
 - **Ordini:** pulsante “Ordina su WhatsApp” con messaggio precompilato, verso il numero della creatrice del prodotto. Nessun pagamento online.
 
 ## Comandi
@@ -27,7 +27,7 @@ src/content/legale/         spedizioni e condizioni, privacy
 src/content/impostazioni/   numeri WhatsApp, Instagram, testi delle categorie
 public/images/logo/         logo ufficiale (non modificato) e versioni web
 public/images/prodotti/     foto caricate dal pannello
-functions/api/              login GitHub del pannello (Cloudflare Pages Functions)
+src/pages/api/              login GitHub del pannello (funzioni Vercel)
 ```
 
 ## Pagine
