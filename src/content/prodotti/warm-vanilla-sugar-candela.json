@@ -1,0 +1,24 @@
+{
+  "nome": "Warm Vanilla Sugar – candela",
+  "categoria": "candele",
+  "creatrice": "daniela",
+  "codice": "D-CAN-005",
+  "profumazione": "Warm Vanilla Sugar",
+  "note": "Orchidea bianca, zucchero scintillante, gelsomino, vaniglia tonka, cocco, vaniglia, fave di cacao, sandalo cremoso.",
+  "peso": 80,
+  "prezzo": 10.5,
+  "descrizione": "Una fragranza inebriante alla vaniglia con note di orchidea bianca e zucchero scintillante, ravvivata da gelsomino, vaniglia tonka, cocco, vaniglia, fave di cacao e sandalo cremoso.\n\nIl prezzo si riferisce a una candela da 80 g.",
+  "disponibilita": "disponibile",
+  "quantita": 2,
+  "foto": [
+    {
+      "immagine": "/images/prodotti/warm-vanilla-sugar-candela-1.webp",
+      "alt": "Due candele Warm Vanilla Sugar in cera di soia gialla in vasi di vetro sfaccettati"
+    }
+  ],
+  "nuovo": true,
+  "pubblicato": true,
+  "archiviato": false,
+  "avvertenze": "",
+  "ordine": 375
+}
