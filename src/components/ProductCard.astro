@@ -20,7 +20,7 @@ const cat = categoriaById(p.categoria)!;
     {p.profumazione && p.profumazione !== p.nome && <p class="card__scent">{p.profumazione}</p>}
     <div class="card__meta">
       <span class="card__price">{formatPrezzo(p.prezzo)}</span>
-      <span class:list={['card__av', p.stato === 'esaurito' && 'is-off', p.stato === 'ordinazione' && 'is-order']}>{etichettaStato(p)}</span>
+      <span class:list={['card__av', (p.stato === 'esaurito' || p.stato === 'abreve') && 'is-off', p.stato === 'ordinazione' && 'is-order']}>{etichettaStato(p)}</span>
     </div>
     <p class="card__by">di {nomeCreatrice(p.creatrice)}</p>
   </div>

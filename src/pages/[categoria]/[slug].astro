@@ -29,7 +29,7 @@ const ld: Record<string, unknown> = {
   ...(p.prezzo !== null ? {
     offers: {
       '@type': 'Offer', price: p.prezzo.toFixed(2), priceCurrency: 'CHF', url: new URL(urlProdotto(p), Astro.site).href,
-      availability: p.stato === 'ordinazione' ? 'https://schema.org/MadeToOrder' : p.stato === 'esaurito' ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
+      availability: p.stato === 'ordinazione' ? 'https://schema.org/MadeToOrder' : p.stato === 'abreve' ? 'https://schema.org/BackOrder' : p.stato === 'esaurito' ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
     },
   } : {}),
 };
@@ -61,7 +61,7 @@ const ld: Record<string, unknown> = {
       <p class="eyebrow">{cat.singolare}{p.bozza && <span class="pd__draft">Bozza – non pubblicato</span>}</p>
       <h1>{p.nome}</h1>
       <p class="pd__price">{formatPrezzo(p.prezzo)}</p>
-      <p class:list={['pd__av', p.stato === 'esaurito' && 'is-off', p.stato === 'ordinazione' && 'is-order']}>{etichettaStato(p, true)}</p>
+      <p class:list={['pd__av', (p.stato === 'esaurito' || p.stato === 'abreve') && 'is-off', p.stato === 'ordinazione' && 'is-order']}>{etichettaStato(p, true)}</p>
 
       {p.descrizione && <div class="pd__desc">{p.descrizione.split(/\n{2,}/).map((t) => <p>{t}</p>)}</div>}
 

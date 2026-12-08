@@ -16,13 +16,14 @@ const nota = ((settings as any).notaPagamento || '').replace('{creatrice}', nome
   data-nome={p.nome}
   data-codice={p.codice || '—'}
   data-modello={modelloMessaggio(p)}
+  data-max={p.quantita ?? 99}
 >
   {p.disponibile && (
     <div class="ob__row">
       <span class="ob__label" id="ob-q-label">Quantità</span>
       <div class="ob__qty" role="group" aria-labelledby="ob-q-label">
         <button type="button" class="ob__step" data-step="-1" aria-label="Diminuisci quantità">−</button>
-        <input class="ob__input" type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="Quantità" />
+        <input class="ob__input" type="number" inputmode="numeric" min="1" max={p.quantita ?? 99} value="1" aria-label="Quantità" />
         <button type="button" class="ob__step" data-step="1" aria-label="Aumenta quantità">+</button>
       </div>
     </div>
@@ -70,11 +71,12 @@ const nota = ((settings as any).notaPagamento || '').replace('{creatrice}', nome
     const total = box.querySelector<HTMLElement>('.ob__total');
     const btn = box.querySelector<HTMLAnchorElement>('a.ob__btn');
     if (!input) return;
-    const { numero = '', prezzo = '', nome = '', codice = '', modello = '' } = box.dataset;
+    const { numero = '', prezzo = '', nome = '', codice = '', modello = '', max = '99' } = box.dataset;
+    const massimo = Math.max(1, Number(max) || 99);
     const p = prezzo === '' ? null : Number(prezzo);
     const update = () => {
       let q = Math.round(Number(input.value) || 1);
-      q = Math.min(99, Math.max(1, q));
+      q = Math.min(massimo, Math.max(1, q));
       input.value = String(q);
       const tot = p === null ? 'da comunicare' : q > 1 ? `${fmt(p * q)} (${q} × ${fmt(p)})` : fmt(p);
       if (total) total.innerHTML = p === null ? 'Su richiesta' : q > 1 ? `${fmt(p * q)}<small>${q} × ${fmt(p)}</small>` : fmt(p);

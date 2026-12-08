@@ -84,6 +84,7 @@ export const GET: APIRoute = () => {
           f('prezzo', { label: 'Prezzo (CHF)', widget: 'number', value_type: 'float', required: false, min: 0, step: 0.5, hint: 'Vuoto = “Prezzo su richiesta”' }),
           f('descrizione', TX('Descrizione (facoltativa)', { required: false })),
           f('disponibilita', { label: 'Disponibilità', widget: 'select', default: 'disponibile', options: [{ label: 'Disponibile (pronto)', value: 'disponibile' }, { label: 'Su ordinazione', value: 'ordinazione' }, { label: 'Esaurito (non ordinabile)', value: 'esaurito' }] }),
+          f('quantita', { label: 'Pezzi disponibili', widget: 'number', value_type: 'int', min: 0, required: false, hint: 'Vuoto = non gestita. 0 = “Disponibile a breve”. Con un numero compare “Disponibili ultimi N pezzi”.' }),
           f('nuovo', { label: 'Mostra tra le “Nuove creazioni” in homepage', widget: 'boolean', default: true, required: false }),
           f('pubblicato', { label: 'Pubblicato sul sito', widget: 'boolean', default: true, hint: 'Spento = bozza, non visibile.' }),
           f('archiviato', { label: 'Archiviato (non più in vendita)', widget: 'boolean', default: false, required: false }),

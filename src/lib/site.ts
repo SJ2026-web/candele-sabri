@@ -50,7 +50,9 @@ export interface Prodotto {
   foto: { immagine: string; alt?: string }[];
   /** disponibile = si può ordinare (pronto o su ordinazione) */
   disponibile: boolean;
-  stato: 'disponibile' | 'ordinazione' | 'esaurito';
+  stato: 'disponibile' | 'ordinazione' | 'esaurito' | 'abreve';
+  /** pezzi disponibili; null = non gestita */
+  quantita: number | null;
   nuovo: boolean;
   pubblicato: boolean;
   archiviato: boolean;
@@ -77,8 +79,11 @@ const tutti: Prodotto[] = Object.entries(files).map(([path, mod]) => {
     prezzo: num(d.prezzo),
     descrizione: String(d.descrizione || ''),
     foto: (Array.isArray(d.foto) ? d.foto : []).filter((f: any) => f && f.immagine),
-    stato: (['disponibile', 'ordinazione', 'esaurito'].includes(d.disponibilita) ? d.disponibilita : d.disponibile === false ? 'esaurito' : 'disponibile') as Prodotto['stato'],
-    disponibile: d.disponibilita ? d.disponibilita !== 'esaurito' : d.disponibile !== false,
+    quantita: num(d.quantita),
+    stato: (num(d.quantita) !== null
+      ? (num(d.quantita)! > 0 ? 'disponibile' : 'abreve')
+      : ['disponibile', 'ordinazione', 'esaurito'].includes(d.disponibilita) ? d.disponibilita : d.disponibile === false ? 'esaurito' : 'disponibile') as Prodotto['stato'],
+    disponibile: num(d.quantita) !== null ? num(d.quantita)! > 0 : d.disponibilita ? d.disponibilita !== 'esaurito' : d.disponibile !== false,
     nuovo: !!d.nuovo,
     pubblicato: d.pubblicato !== false,
     archiviato: !!d.archiviato,
@@ -131,12 +136,15 @@ export const formatTotale = (prezzo: number | null, quantita: number) =>
 /** Etichetta di disponibilità mostrata sul sito. */
 export const tempiOrdinazione = (settings as any).tempiOrdinazione || '';
 export const etichettaStato = (p: Prodotto, lunga = false) =>
-  p.stato === 'ordinazione'
+  p.stato === 'abreve' ? 'Disponibile a breve'
+  : p.stato === 'ordinazione'
     ? lunga && tempiOrdinazione ? `Su ordinazione · pronto in ${tempiOrdinazione}` : 'Su ordinazione'
-    : p.stato === 'esaurito' ? (lunga ? 'Al momento non disponibile' : 'Non disponibile') : 'Disponibile';
+  : p.stato === 'esaurito' ? (lunga ? 'Al momento non disponibile' : 'Non disponibile')
+  : p.quantita !== null ? (p.quantita === 1 ? 'Disponibile l’ultimo pezzo' : `Disponibili ultimi ${p.quantita} pezzi`)
+  : 'Disponibile';
 
 export const modelloMessaggio = (p: Prodotto): string =>
-  p.stato === 'esaurito' ? settings.messaggioNonDisponibile
+  p.stato === 'esaurito' || p.stato === 'abreve' ? settings.messaggioNonDisponibile
   : p.stato === 'ordinazione' ? ((settings as any).messaggioOrdinazione || settings.messaggioOrdine)
   : settings.messaggioOrdine;
 
