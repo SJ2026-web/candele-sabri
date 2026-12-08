@@ -1,0 +1,24 @@
+{
+  "nome": "Vanilla & Oud",
+  "categoria": "cere",
+  "creatrice": "daniela",
+  "codice": "D-WAX-002",
+  "profumazione": "Vanilla & Oud",
+  "note": "Testa: cardamomo, pepe nero. Cuore: oud, incenso, sandalo, cedro, cuoio, patchouli, vetiver. Fondo: ambra, tonka, vaniglia.",
+  "peso": 45,
+  "prezzo": 4.5,
+  "descrizione": "Una fragranza legnosa che si apre con note di testa speziate di cardamomo e pepe nero, per poi evolversi in un ricco accordo di cuore legnoso composto da oud, incenso, sandalo, cedro, cuoio, patchouli e vetiver, il tutto su un fondo sensuale di ambra, tonka e vaniglia.",
+  "disponibilita": "disponibile",
+  "quantita": 3,
+  "foto": [
+    {
+      "immagine": "/images/prodotti/vanilla-oud-1.webp",
+      "alt": "Wax melt Vanilla & Oud in blister con etichetta Intrecci d'Essenze e quadretti LOVE color giallo"
+    }
+  ],
+  "nuovo": true,
+  "pubblicato": true,
+  "archiviato": false,
+  "avvertenze": "",
+  "ordine": 305
+}
