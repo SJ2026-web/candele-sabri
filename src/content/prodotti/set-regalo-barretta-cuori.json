@@ -1,0 +1,23 @@
+{
+  "nome": "Set regalo con barretta cuori",
+  "categoria": "regalo",
+  "creatrice": "sabrina",
+  "codice": "S-REG-002",
+  "profumazione": "A scelta tra le fragranze del sito",
+  "note": "",
+  "peso": null,
+  "prezzo": 13.5,
+  "descrizione": "Informazioni sul set regalo\n\nLe immagini sono puramente indicative e rappresentano un esempio di come viene presentato il set regalo. L'ordine lo manteniamo il più possibile simile alla foto.\n\nIl modello del diffusore può variare in base alla disponibilità del momento. Le fragranze delle barrette sono selezionabili tra quelle presenti sul sito, secondo disponibilità.\n\nVi invitiamo a contattarci prima dell’acquisto per conoscere i modelli del diffusore.\n\nOgni confezione viene preparata con cura e attenzione ai dettagli, per rendere ogni regalo speciale e unico.\n\nContenuto del set: un diffusore e una barretta con cuori.",
+  "disponibilita": "disponibile",
+  "foto": [
+    {
+      "immagine": "/images/prodotti/set-regalo-barretta-cuori-1.webp",
+      "alt": "Confezione regalo con busta rossa e nastro: diffusore nero a calderone con lumino e barretta di cera con cuori in blister"
+    }
+  ],
+  "nuovo": true,
+  "pubblicato": true,
+  "archiviato": false,
+  "avvertenze": "",
+  "ordine": 41
+}
