@@ -1,0 +1,24 @@
+{
+  "nome": "Cosy Cardigan",
+  "categoria": "candele",
+  "creatrice": "daniela",
+  "codice": "D-CAN-006",
+  "profumazione": "Cosy Cardigan",
+  "note": "",
+  "peso": 120,
+  "prezzo": 15,
+  "descrizione": "Un profumo davvero avvolgente e rilassante",
+  "disponibilita": "disponibile",
+  "quantita": 1,
+  "foto": [
+    {
+      "immagine": "/images/prodotti/cosy-cardigan-1.webp",
+      "alt": "Candela Cosy Cardigan in cera di soia rosa in ciotola bianca a forma di cuore con due fiori rossi"
+    }
+  ],
+  "nuovo": true,
+  "pubblicato": true,
+  "archiviato": false,
+  "avvertenze": "",
+  "ordine": 362
+}
