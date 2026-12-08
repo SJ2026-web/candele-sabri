@@ -1,0 +1,23 @@
+{
+  "nome": "Winter Wonderland",
+  "categoria": "candele",
+  "creatrice": "daniela",
+  "codice": "D-CAN-001",
+  "profumazione": "Winter Wonderland",
+  "note": "Abete, aghi di pino siberiano, abete rosso, foglie verdi, legni pregiati, incenso.",
+  "peso": 120,
+  "prezzo": 14.6,
+  "descrizione": "Una fresca fragranza di abete arricchita da aghi di pino siberiano, abete rosso fresco, foglie verdi, legni pregiati e sentori di incenso",
+  "disponibilita": "disponibile",
+  "foto": [
+    {
+      "immagine": "/images/prodotti/winter-wonderland-daniela-1.webp",
+      "alt": "Candela in cera di soia in vaso di vetro quadrato con fiocco di neve azzurro"
+    }
+  ],
+  "nuovo": true,
+  "pubblicato": true,
+  "archiviato": false,
+  "avvertenze": "",
+  "ordine": 50
+}
