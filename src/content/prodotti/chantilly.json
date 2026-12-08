@@ -1,0 +1,24 @@
+{
+  "nome": "Chantilly",
+  "categoria": "candele",
+  "creatrice": "daniela",
+  "codice": "D-CAN-004",
+  "profumazione": "Chantilly",
+  "note": "Testa: panna montata. Cuore: vaniglia. Fondo: legni delicati, spezie.",
+  "peso": 50,
+  "prezzo": 7.5,
+  "descrizione": "Note di testa panna montata. Note di cuore vaniglia. Note di fondo legni delicati, spezie.\n\nIl prezzo si riferisce a una candela da 50 g, in barattolo con coperchio.",
+  "disponibilita": "disponibile",
+  "quantita": 3,
+  "foto": [
+    {
+      "immagine": "/images/prodotti/chantilly-1.webp",
+      "alt": "Candele Chantilly in cera di soia in barattoli color rame con coperchio ed etichetta"
+    }
+  ],
+  "nuovo": true,
+  "pubblicato": true,
+  "archiviato": false,
+  "avvertenze": "",
+  "ordine": 53
+}
