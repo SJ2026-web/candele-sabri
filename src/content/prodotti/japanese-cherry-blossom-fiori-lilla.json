@@ -11,12 +11,12 @@
   "disponibilita": "disponibile",
   "foto": [
     {
-      "immagine": "/images/prodotti/japanese-cherry-blossom-fiori-lilla-1.webp",
-      "alt": "Wax melt in cera di soia a forma di fiore, color lilla con glitter"
-    },
-    {
       "immagine": "/images/prodotti/japanese-cherry-blossom-fiori-lilla-2.webp",
       "alt": "Confezione di due wax melt a fiore lilla in busta rosa olografica"
+    },
+    {
+      "immagine": "/images/prodotti/japanese-cherry-blossom-fiori-lilla-1.webp",
+      "alt": "Wax melt in cera di soia a forma di fiore, color lilla con glitter"
     }
   ],
   "nuovo": true,

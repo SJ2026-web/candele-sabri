@@ -11,12 +11,12 @@
   "disponibilita": "disponibile",
   "foto": [
     {
-      "immagine": "/images/prodotti/mini-pasticceria-1.webp",
-      "alt": "Wax melt Mini pasticceria in cera di soia, quadrotto giallo decorato con glitter"
-    },
-    {
       "immagine": "/images/prodotti/mini-pasticceria-2.webp",
       "alt": "Scatola rossa con finestra a cuore contenente 3 wax melt Mini pasticceria gialli"
+    },
+    {
+      "immagine": "/images/prodotti/mini-pasticceria-1.webp",
+      "alt": "Wax melt Mini pasticceria in cera di soia, quadrotto giallo decorato con glitter"
     }
   ],
   "nuovo": true,

@@ -11,12 +11,12 @@
   "disponibilita": "disponibile",
   "foto": [
     {
-      "immagine": "/images/prodotti/warm-vanilla-sugar-stella-di-natale-1.webp",
-      "alt": "Wax melt in cera di soia a forma di stella di Natale, color giallo con riflessi dorati"
-    },
-    {
       "immagine": "/images/prodotti/warm-vanilla-sugar-stella-di-natale-2.webp",
       "alt": "Confezione di wax melt a stella di Natale in busta bianca olografica"
+    },
+    {
+      "immagine": "/images/prodotti/warm-vanilla-sugar-stella-di-natale-1.webp",
+      "alt": "Wax melt in cera di soia a forma di stella di Natale, color giallo con riflessi dorati"
     }
   ],
   "nuovo": true,

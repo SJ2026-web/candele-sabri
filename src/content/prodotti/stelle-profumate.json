@@ -11,12 +11,12 @@
   "disponibilita": "disponibile",
   "foto": [
     {
-      "immagine": "/images/prodotti/stelle-profumate-1.webp",
-      "alt": "Wax melt in cera di soia a forma di stella, color rosso con glitter"
-    },
-    {
       "immagine": "/images/prodotti/stelle-profumate-2.webp",
       "alt": "Busta bianca olografica con 2 wax melt a stella rossi"
+    },
+    {
+      "immagine": "/images/prodotti/stelle-profumate-1.webp",
+      "alt": "Wax melt in cera di soia a forma di stella, color rosso con glitter"
     }
   ],
   "nuovo": true,
