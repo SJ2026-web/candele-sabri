@@ -1,0 +1,24 @@
+{
+  "nome": "Sweater Weather – vaso sfaccettato",
+  "categoria": "candele",
+  "creatrice": "daniela",
+  "codice": "D-CAN-003",
+  "profumazione": "Sweater Weather",
+  "note": "Testa: agrumi, mela, arancia. Cuore: gelsomino, orchidea, mughetto. Fondo: sandalo, muschio bianco, ambra, legni bianchi.",
+  "peso": 80,
+  "prezzo": 10.4,
+  "descrizione": "Una fragranza avvolgente con note di testa fruttate di agrumi, mela e arancia. Note di cuore orientali e floreali di gelsomino, orchidea e mughetto. Note di fondo legnose di sandalo, muschio bianco, ambra e legni bianchi.",
+  "disponibilita": "disponibile",
+  "quantita": 1,
+  "foto": [
+    {
+      "immagine": "/images/prodotti/sweater-weather-vaso-sfaccettato-1.webp",
+      "alt": "Candela in cera di soia in vaso di vetro dorato sfaccettato"
+    }
+  ],
+  "nuovo": true,
+  "pubblicato": true,
+  "archiviato": false,
+  "avvertenze": "",
+  "ordine": 52
+}
