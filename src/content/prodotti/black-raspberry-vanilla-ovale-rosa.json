@@ -1,0 +1,24 @@
+{
+  "nome": "Black Raspberry Vanilla – ovale con rosa corallo",
+  "categoria": "tart",
+  "creatrice": "sabrina",
+  "codice": "S-TAR-007",
+  "profumazione": "Black Raspberry Vanilla",
+  "note": "Lamponi neri zuccherati, crema alla vaniglia.",
+  "peso": null,
+  "prezzo": 5.5,
+  "descrizione": "Una fragranza irresistibilmente dolce e avvolgente, in cui le succose note di lamponi neri zuccherati si fondono con la morbidezza di una calda e vellutata crema alla vaniglia.\nUn connubio perfetto tra dolcezza fruttata e cremosità, che regala un’atmosfera accogliente, raffinata e golosa.\n\nUna fragranza ideale per chi ama i profumi dolci, fruttati e gourmand.",
+  "disponibilita": "disponibile",
+  "foto": [
+    {
+      "immagine": "/images/prodotti/black-raspberry-vanilla-ovale-rosa-1.webp",
+      "alt": "Tart profumata ovale avorio con grande rosa corallo e strass dorati, nastro Handmade, su busta rosa olografica"
+    }
+  ],
+  "nuovo": true,
+  "pubblicato": true,
+  "archiviato": false,
+  "avvertenze": "",
+  "ordine": 460,
+  "quantita": 1
+}
