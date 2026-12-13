@@ -108,9 +108,9 @@ const nota = (settings as any).notaPagamento || '';
       const righeMsg = perCr[cr].map((r) => { const v = catalogo[r.s]; return `• ${v.nome} (cod. ${v.codice}) × ${r.q} = ${fmt(v.prezzo * r.q)}${v.ord ? ' – su ordinazione' : ''}`; });
       const msg = `Buongiorno, vorrei ordinare questi prodotti:\n${righeMsg.join('\n')}\n\nTotale: ${fmt(sub)}\nSono disponibili? Grazie!`;
       const btn = c.numero
-        ? `<a class="btn btn--wa" href="https://wa.me/${c.numero}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${waIcon}Invia richiesta${ids.length > 1 ? ' a ' + esc(c.nome) : ''} su WhatsApp</a>
+        ? `<a class="btn btn--wa" href="https://wa.me/${c.numero}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${waIcon}Invia richiesta</a>
            <p class="grp__hint">${esc(notaBase.replace('{creatrice}', c.nome))}</p>`
-        : `<span class="btn" aria-disabled="true">${waIcon}Richiesta a ${esc(c.nome)} attiva a breve</span>`;
+        : `<span class="btn" aria-disabled="true">${waIcon}Invia richiesta</span><p class="grp__hint">Attiva a breve.</p>`;
       return `<div class="grp">${ids.length > 1 ? `<p class="grp__title">Creazioni di ${esc(c.nome)}</p>` : ''}${items}
         <div class="grp__tot"><span>${ids.length > 1 ? 'Subtotale' : 'Totale'}</span><span>${fmt(sub)}</span></div>${btn}</div>`;
     }).join('');
