@@ -1,0 +1,133 @@
+---
+// Carrello: il visitatore raccoglie più creazioni e invia la richiesta su WhatsApp.
+// Se nel carrello ci sono creazioni di entrambe le creatrici, c'è una richiesta per ciascuna.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import { prodotti, urlProdotto, numeroWhatsApp, nomeCreatrice, settings, type CreatriceId } from '../lib/site';
+
+const catalogo = Object.fromEntries(
+  prodotti
+    .filter((p) => p.disponibile && p.prezzo !== null)
+    .map((p) => [p.slug, {
+      nome: p.nome,
+      codice: p.codice || '—',
+      prezzo: p.prezzo,
+      img: p.foto[0]?.immagine || '',
+      url: urlProdotto(p),
+      cr: p.creatrice,
+      max: p.quantita ?? 99,
+      ord: p.stato === 'ordinazione',
+    }]),
+);
+const creatrici = Object.fromEntries(
+  (['sabrina', 'daniela'] as CreatriceId[]).map((id) => [id, { nome: nomeCreatrice(id), numero: numeroWhatsApp(id) }]),
+);
+const nota = (settings as any).notaPagamento || '';
+---
+<Base title="Carrello – Intrecci d’Essenze" description="Le creazioni che hai scelto." noindex>
+  <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Carrello' }]} />
+  <PageHead eyebrow="Le tue scelte" title="Carrello" />
+
+  <section class="wrap cart" id="cart" data-catalogo={JSON.stringify(catalogo)} data-creatrici={JSON.stringify(creatrici)} data-nota={nota}>
+    <div class="cart__empty" hidden>
+      <p>Il carrello è vuoto.</p>
+      <a class="btn" href="/creazioni/">Scopri le creazioni</a>
+    </div>
+    <div class="cart__groups"></div>
+    <div class="cart__sum" hidden>
+      <span class="cart__sumlabel">Totale</span>
+      <span class="cart__sumval"></span>
+    </div>
+    <noscript><p>Per usare il carrello serve JavaScript attivo.</p></noscript>
+  </section>
+  <template id="wa-icon"><Icon name="whatsapp" /></template>
+</Base>
+
+<style>
+  .cart { max-width: 760px; padding-bottom: 4rem; }
+  .cart__empty { text-align: center; padding: 2rem 0; }
+  .cart__empty p { margin-bottom: 1.2rem; }
+  .cart :global(.grp) { background: var(--bianco); border: 1px solid var(--linea); border-radius: var(--r); padding: 1rem 1.2rem 1.3rem; margin-bottom: 1.4rem; }
+  .cart :global(.grp__title) { font-size: 0.74rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--rosa); margin: 0.2rem 0 0.4rem; }
+  .cart :global(.it) { display: grid; grid-template-columns: 76px 1fr auto; gap: 0.4rem 0.9rem; align-items: center; padding: 0.9rem 0; border-bottom: 1px solid var(--linea); }
+  .cart :global(.it img) { width: 76px; height: 76px; object-fit: cover; border-radius: 8px; grid-row: span 2; }
+  .cart :global(.it__name) { font-family: var(--serif); font-size: 1.15rem; line-height: 1.2; color: var(--inchiostro); text-decoration: none; }
+  .cart :global(.it__meta) { display: block; font-size: 0.8rem; color: #8d7b83; margin-top: 0.15rem; }
+  .cart :global(.it__price) { font-family: var(--serif); font-size: 1.15rem; text-align: right; white-space: nowrap; }
+  .cart :global(.it__ctrl) { display: flex; align-items: center; gap: 0.8rem; grid-column: 2 / 4; justify-content: space-between; }
+  .cart :global(.qty) { display: inline-flex; align-items: center; border: 1px solid var(--cipria); border-radius: 99px; overflow: hidden; }
+  .cart :global(.qty button) { width: 38px; height: 38px; border: 0; background: transparent; color: var(--malva); font-size: 1.2rem; cursor: pointer; }
+  .cart :global(.qty span) { min-width: 2rem; text-align: center; }
+  .cart :global(.it__rm) { background: none; border: 0; font: inherit; color: #8d7b83; font-size: 0.85rem; text-decoration: underline; cursor: pointer; padding: 0.4rem 0; }
+  .cart :global(.grp__tot) { display: flex; justify-content: space-between; align-items: baseline; padding: 0.9rem 0 1rem; }
+  .cart :global(.grp__tot span:first-child) { font-size: 0.74rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--rosa); }
+  .cart :global(.grp__tot span:last-child) { font-family: var(--serif); font-size: 1.4rem; }
+  .cart :global(.grp .btn) { width: 100%; min-height: 54px; }
+  .cart :global(.grp__hint) { font-size: 0.85rem; color: #8d7b83; text-align: center; margin: 0.7rem 0 0; }
+  .cart__sum { display: flex; justify-content: space-between; align-items: baseline; border-top: 2px solid var(--cipria); padding: 1rem 0.2rem 0; }
+  .cart__sumlabel { font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--malva); }
+  .cart__sumval { font-family: var(--serif); font-size: 1.8rem; color: var(--inchiostro); }
+</style>
+
+<script>
+  import { leggi, salva, fmt } from '../lib/carrello';
+  type Voce = { nome: string; codice: string; prezzo: number; img: string; url: string; cr: string; max: number; ord: boolean };
+  const root = document.getElementById('cart')!;
+  const catalogo: Record<string, Voce> = JSON.parse(root.dataset.catalogo || '{}');
+  const creatrici: Record<string, { nome: string; numero: string }> = JSON.parse(root.dataset.creatrici || '{}');
+  const notaBase = root.dataset.nota || '';
+  const waIcon = (document.getElementById('wa-icon') as HTMLTemplateElement).innerHTML;
+  const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+  const render = () => {
+    // tiene solo prodotti ancora in vendita, con quantità entro il disponibile
+    let righe = leggi().filter((r) => catalogo[r.s]).map((r) => ({ ...r, q: Math.min(r.q, catalogo[r.s].max) }));
+    const groups = root.querySelector<HTMLElement>('.cart__groups')!;
+    root.querySelector<HTMLElement>('.cart__empty')!.hidden = righe.length > 0;
+    const sum = root.querySelector<HTMLElement>('.cart__sum')!;
+    const perCr: Record<string, typeof righe> = {};
+    righe.forEach((r) => (perCr[catalogo[r.s].cr] ||= []).push(r));
+    const ids = Object.keys(perCr);
+    let totale = 0;
+    groups.innerHTML = ids.map((cr) => {
+      const c = creatrici[cr] || { nome: cr, numero: '' };
+      let sub = 0;
+      const items = perCr[cr].map((r) => {
+        const v = catalogo[r.s]; const t = v.prezzo * r.q; sub += t;
+        return `<div class="it" data-s="${esc(r.s)}">
+          <img src="${esc(v.img)}" alt="" width="76" height="76" loading="lazy">
+          <div><a class="it__name" href="${esc(v.url)}">${esc(v.nome)}</a><span class="it__meta">Cod. ${esc(v.codice)} · ${fmt(v.prezzo)} cad.${v.ord ? ' · su ordinazione' : ''}</span></div>
+          <div class="it__price">${fmt(t)}</div>
+          <div class="it__ctrl"><div class="qty"><button type="button" data-d="-1" aria-label="Diminuisci">−</button><span>${r.q}</span><button type="button" data-d="1" aria-label="Aumenta" ${r.q >= v.max ? 'disabled' : ''}>+</button></div>
+          <button type="button" class="it__rm">Rimuovi</button></div>
+        </div>`;
+      }).join('');
+      totale += sub;
+      const righeMsg = perCr[cr].map((r) => { const v = catalogo[r.s]; return `• ${v.nome} (cod. ${v.codice}) × ${r.q} = ${fmt(v.prezzo * r.q)}${v.ord ? ' – su ordinazione' : ''}`; });
+      const msg = `Buongiorno, vorrei ordinare questi prodotti:\n${righeMsg.join('\n')}\n\nTotale: ${fmt(sub)}\nSono disponibili? Grazie!`;
+      const btn = c.numero
+        ? `<a class="btn btn--wa" href="https://wa.me/${c.numero}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${waIcon}Invia richiesta${ids.length > 1 ? ' a ' + esc(c.nome) : ''} su WhatsApp</a>
+           <p class="grp__hint">${esc(notaBase.replace('{creatrice}', c.nome))}</p>`
+        : `<span class="btn" aria-disabled="true">${waIcon}Richiesta a ${esc(c.nome)} attiva a breve</span>`;
+      return `<div class="grp">${ids.length > 1 ? `<p class="grp__title">Creazioni di ${esc(c.nome)}</p>` : ''}${items}
+        <div class="grp__tot"><span>${ids.length > 1 ? 'Subtotale' : 'Totale'}</span><span>${fmt(sub)}</span></div>${btn}</div>`;
+    }).join('');
+    sum.hidden = ids.length < 2;
+    root.querySelector<HTMLElement>('.cart__sumval')!.textContent = fmt(totale);
+    return righe;
+  };
+
+  root.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    const it = t.closest<HTMLElement>('.it'); if (!it) return;
+    const s = it.dataset.s!; let righe = leggi();
+    const r = righe.find((x) => x.s === s); if (!r) return;
+    if (t.closest('.it__rm')) righe = righe.filter((x) => x.s !== s);
+    else if (t.dataset.d) { r.q = Math.min(catalogo[s]?.max ?? 99, r.q + Number(t.dataset.d)); if (r.q < 1) righe = righe.filter((x) => x.s !== s); }
+    else return;
+    salva(righe); render();
+  });
+  salva(render().map(({ s, q }) => ({ s, q })));
+</script>

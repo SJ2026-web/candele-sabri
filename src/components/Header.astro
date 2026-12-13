@@ -15,6 +15,9 @@ const attivo = (href: string) => path === href || (href !== '/' && path.startsWi
     <a href="/" class="hd__logo" aria-label="Intrecci d’Essenze – Home">
       <img src="/images/logo/logo-320.webp" width="320" height="209" alt="Intrecci d’Essenze – Creazioni in cera di soia" />
     </a>
+    <a href="/carrello/" class="hd__cart" aria-label="Carrello">
+      <Icon name="borsa" /><span class="hd__badge" hidden>0</span>
+    </a>
     <button class="hd__toggle" type="button" aria-expanded="false" aria-controls="menu">
       <Icon name="menu" class="i-open" /><Icon name="close" class="i-close" />
       <span class="sr-only">Menu</span>
@@ -34,6 +37,9 @@ const attivo = (href: string) => path === href || (href !== '/' && path.startsWi
   .hd__bar { display: flex; align-items: center; justify-content: center; padding-block: 0.55rem; position: relative; }
   .hd__logo img { width: 128px; height: auto; }
   .hd__toggle { position: absolute; right: 0; top: 50%; transform: translateY(-50%); background: none; border: 0; color: var(--inchiostro); padding: 0.6rem; cursor: pointer; display: none; }
+  .hd__cart { position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: var(--inchiostro); padding: 0.6rem; display: block; text-decoration: none; }
+  .hd__cart :global(svg) { width: 26px; height: 26px; display: block; }
+  .hd__badge { position: absolute; top: 2px; right: 0; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 99px; background: var(--malva); color: #fff; font-size: 0.7rem; line-height: 19px; text-align: center; font-weight: 500; }
   .hd__toggle :global(svg) { width: 26px; height: 26px; display: block; }
   .hd__toggle :global(.i-close) { display: none; }
   .hd__nav ul { list-style: none; margin: 0 auto; padding: 0 0 0.7rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.2rem 1.6rem; }
@@ -43,6 +49,7 @@ const attivo = (href: string) => path === href || (href !== '/' && path.startsWi
   @media (max-width: 900px) {
     .hd__logo img { width: 104px; }
     .hd__toggle { display: block; }
+    .hd__cart { right: 46px; }
     .hd__nav { display: none; border-top: 1px solid var(--linea); background: var(--avorio); }
     .hd.is-open .hd__nav { display: block; }
     .hd.is-open :global(.i-open) { display: none; }
@@ -53,6 +60,13 @@ const attivo = (href: string) => path === href || (href !== '/' && path.startsWi
 </style>
 
 <script>
+  import { conta } from '../lib/carrello';
+  const badge = document.querySelector<HTMLElement>('.hd__badge');
+  const aggiorna = () => { const n = conta(); if (badge) { badge.textContent = String(n); badge.hidden = n === 0; } };
+  aggiorna();
+  window.addEventListener('carrello', aggiorna);
+  window.addEventListener('storage', aggiorna);
+  window.addEventListener('pageshow', aggiorna);
   const hd = document.querySelector('.hd');
   const btn = document.querySelector('.hd__toggle');
   btn?.addEventListener('click', () => {

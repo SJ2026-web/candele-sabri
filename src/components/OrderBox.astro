@@ -17,6 +17,7 @@ const nota = ((settings as any).notaPagamento || '').replace('{creatrice}', nome
   data-codice={p.codice || '—'}
   data-modello={modelloMessaggio(p)}
   data-max={p.quantita ?? 99}
+  data-slug={p.slug}
 >
   {p.disponibile && (
     <div class="ob__row">
@@ -35,17 +36,29 @@ const nota = ((settings as any).notaPagamento || '').replace('{creatrice}', nome
     </div>
   )}
 
-  {href ? (
-    <a class="btn btn--wa ob__btn" href={href} target="_blank" rel="noopener">
-      <Icon name="whatsapp" />{p.disponibile ? 'Ordina su WhatsApp' : 'Chiedi su WhatsApp'}
-    </a>
+  {p.disponibile && p.prezzo !== null ? (
+    <>
+      <button type="button" class="btn ob__btn ob__add"><Icon name="borsa" />Aggiungi al carrello</button>
+      <p class="ob__done" role="status" hidden>
+        Aggiunto al carrello · <a href="/carrello/">Vai al carrello</a>
+      </p>
+      {href && (
+        <p class="ob__hint">oppure <a class="ob__wa" href={href} target="_blank" rel="noopener">ordina subito solo questo su WhatsApp</a></p>
+      )}
+    </>
+  ) : href ? (
+    <>
+      <a class="btn btn--wa ob__btn ob__wa" href={href} target="_blank" rel="noopener">
+        <Icon name="whatsapp" />{p.disponibile ? 'Ordina su WhatsApp' : 'Chiedi su WhatsApp'}
+      </a>
+      <p class="ob__hint">{nota || `Si apre la chat di ${nomeCreatrice(p.creatrice)} con il messaggio già pronto.`}</p>
+    </>
   ) : (
-    <span class="btn ob__btn" aria-disabled="true"><Icon name="whatsapp" />Ordina su WhatsApp</span>
+    <>
+      <span class="btn ob__btn" aria-disabled="true"><Icon name="whatsapp" />Ordina su WhatsApp</span>
+      <p class="ob__hint">Gli ordini su WhatsApp saranno attivi a breve.</p>
+    </>
   )}
-
-  <p class="ob__hint">
-    {href ? (nota || `Si apre la chat di ${nomeCreatrice(p.creatrice)} con il messaggio già pronto.`) : 'Gli ordini su WhatsApp saranno attivi a breve.'}
-  </p>
 </div>
 
 <style>
@@ -61,17 +74,23 @@ const nota = ((settings as any).notaPagamento || '').replace('{creatrice}', nome
   .ob__total { font-family: var(--serif); font-size: 1.5rem; color: var(--inchiostro); text-align: right; }
   .ob__total :global(small) { display: block; font-family: var(--sans); font-size: 0.78rem; color: #8d7b83; }
   .ob__btn { width: 100%; min-height: 54px; }
+  .ob__done { text-align: center; margin: 0.8rem 0 0; color: #4f6b52; font-size: 0.95rem; }
+  .ob__done a { color: var(--malva); font-weight: 500; }
+  .ob__hint a { color: var(--malva); }
   .ob__hint { font-size: 0.85rem; color: #8d7b83; margin: 0.8rem 0 0; text-align: center; }
 </style>
 
 <script>
+  import { aggiungi } from '../lib/carrello';
   const fmt = (v: number) => 'CHF ' + v.toLocaleString('de-CH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   document.querySelectorAll<HTMLElement>('.ob').forEach((box) => {
     const input = box.querySelector<HTMLInputElement>('.ob__input');
     const total = box.querySelector<HTMLElement>('.ob__total');
-    const btn = box.querySelector<HTMLAnchorElement>('a.ob__btn');
+    const btn = box.querySelector<HTMLAnchorElement>('a.ob__wa');
+    const add = box.querySelector<HTMLButtonElement>('.ob__add');
+    const done = box.querySelector<HTMLElement>('.ob__done');
     if (!input) return;
-    const { numero = '', prezzo = '', nome = '', codice = '', modello = '', max = '99' } = box.dataset;
+    const { numero = '', prezzo = '', nome = '', codice = '', modello = '', max = '99', slug = '' } = box.dataset;
     const massimo = Math.max(1, Number(max) || 99);
     const p = prezzo === '' ? null : Number(prezzo);
     const update = () => {
@@ -88,6 +107,10 @@ const nota = ((settings as any).notaPagamento || '').replace('{creatrice}', nome
     box.querySelectorAll<HTMLButtonElement>('.ob__step').forEach((b) =>
       b.addEventListener('click', () => { input.value = String((Number(input.value) || 1) + Number(b.dataset.step)); update(); }),
     );
+    add?.addEventListener('click', () => {
+      aggiungi(slug, Math.round(Number(input.value) || 1), massimo);
+      if (done) done.hidden = false;
+    });
     input.addEventListener('input', () => { if (input.value !== '') update(); });
     input.addEventListener('change', update);
     update();
