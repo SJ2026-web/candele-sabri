@@ -56,6 +56,8 @@ export interface Prodotto {
   nuovo: boolean;
   pubblicato: boolean;
   archiviato: boolean;
+  composizione: string;
+  modalitaUso: string;
   avvertenze: string;
   ordine: number | null;
   bozza: boolean;
@@ -87,6 +89,8 @@ const tutti: Prodotto[] = Object.entries(files).map(([path, mod]) => {
     nuovo: !!d.nuovo,
     pubblicato: d.pubblicato !== false,
     archiviato: !!d.archiviato,
+    composizione: String(d.composizione || ''),
+    modalitaUso: String(d.modalitaUso || ''),
     avvertenze: String(d.avvertenze || ''),
     ordine: num(d.ordine),
     bozza: d.pubblicato === false,

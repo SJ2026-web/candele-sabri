@@ -73,6 +73,8 @@ const ld: Record<string, unknown> = {
         {p.codice && <><dt>Codice</dt><dd>{p.codice}</dd></>}
         <dt>Creatrice</dt><dd>{nomeCreatrice(p.creatrice)}</dd>
         <dt>Disponibilità</dt><dd>{etichettaStato(p, true)}</dd>
+        {p.composizione && <><dt>Composizione</dt><dd>{p.composizione}</dd></>}
+        {p.modalitaUso && <><dt>Modalità d’uso</dt><dd>{p.modalitaUso}</dd></>}
       </dl>
 
       <OrderBox p={p} />
