@@ -5,8 +5,8 @@
   "codice": "S-WAX-011",
   "profumazione": "Orange Cinnamon",
   "note": "Testa: arancia. Fondo: cannella, noce moscata, chiodi di garofano.",
-  "peso": null,
-  "prezzo": null,
+  "peso": 55,
+  "prezzo": 5.5,
   "descrizione": "Una delle fragranze più amate delle feste. Note di testa di arancia si fondono con una base calda e speziata di cannella, noce moscata e chiodi di garofano.\n\nIl profumo avvolgente dell’arancia incontra le calde note di cannella, noce moscata e chiodi di garofano.",
   "disponibilita": "disponibile",
   "foto": [
@@ -18,9 +18,9 @@
   "nuovo": true,
   "pubblicato": true,
   "archiviato": false,
-  "composizione": "Realizzato artigianalmente con cera vegetale di soia e fragranza profumata.",
+  "composizione": "Realizzata artigianalmente con cera di soia EcoSoya e fragranze di alta qualità.",
   "modalitaUso": "Posizionare la cera profumata nell’apposito bruciatore per wax melts e lasciarla sciogliere per diffondere la fragranza nell’ambiente. Non aggiungere acqua.",
-  "avvertenze": "",
+  "avvertenze": "Avvertenze\nTenere fuori dalla portata di bambini e animali domestici. Non ingerire. Evitare il contatto con la pelle e gli occhi. Non lasciare il bruciatore acceso incustodito. Tenere lontano da materiali infiammabili. Non spostare il bruciatore quando la cera è calda. Utilizzare in ambienti ben ventilati.\n\nProdotto destinato esclusivamente alla profumazione degli ambienti.\n\nInformazioni di sicurezza (CLP)\nContiene: eugenolo, isoeugenolo, limonene, 4-(1-metiletil)cicloesanmetanolo, beta-cariofillene, alcol cinnamilico, geraniale, esil cinnamale, acetato di linalile, nerale.",
   "ordine": 300,
   "quantita": 6
 }
