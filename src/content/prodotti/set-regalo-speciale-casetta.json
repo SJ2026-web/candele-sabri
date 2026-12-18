@@ -1,0 +1,25 @@
+{
+  "nome": "Set regalo speciale – Casetta con margherite",
+  "categoria": "regalo",
+  "creatrice": "sabrina",
+  "codice": "S-REG-004",
+  "profumazione": "A scelta tra le fragranze del sito",
+  "note": "",
+  "peso": null,
+  "prezzo": 21,
+  "descrizione": "Informazioni sul set regalo\n\nUn set speciale con un diffusore dal design particolare a forma di casetta in ceramica, esattamente come quello in foto.\n\nLe fragranze delle margherite sono selezionabili tra quelle presenti sul sito, secondo disponibilità.\n\nOgni confezione viene preparata con cura e attenzione ai dettagli, per rendere ogni regalo speciale e unico.\n\nContenuto del set: un diffusore a casetta in ceramica e una busta con 3 cere a margherita da 60 g in totale.",
+  "disponibilita": "disponibile",
+  "foto": [
+    {
+      "immagine": "/images/prodotti/set-regalo-speciale-casetta-1.webp",
+      "alt": "Set regalo speciale: diffusore in ceramica bianca a forma di casetta e busta rosa con 3 wax melt a margherita, shopper pesca"
+    }
+  ],
+  "nuovo": true,
+  "pubblicato": true,
+  "archiviato": false,
+  "avvertenze": "Avvertenze\nTenere fuori dalla portata di bambini e animali domestici. Non ingerire. Evitare il contatto con la pelle e gli occhi. Non lasciare il bruciatore acceso incustodito. Tenere lontano da materiali infiammabili. Non spostare il bruciatore quando la cera è calda. Utilizzare in ambienti ben ventilati.\n\nProdotto destinato esclusivamente alla profumazione degli ambienti.",
+  "ordine": 540,
+  "composizione": "Realizzata artigianalmente con cera di soia EcoSoya e fragranze di alta qualità.",
+  "modalitaUso": "Posizionare la cera profumata nell’apposito bruciatore per wax melts e lasciarla sciogliere per diffondere la fragranza nell’ambiente. Non aggiungere acqua."
+}
