@@ -11,12 +11,12 @@
   "disponibilita": "disponibile",
   "foto": [
     {
-      "immagine": "/images/prodotti/eskimo-kiss-margherite-rosa-1.webp",
-      "alt": "Busta rosa olografica con 3 wax melt a margherita rosa con cuore centrale"
-    },
-    {
       "immagine": "/images/prodotti/eskimo-kiss-margherite-rosa-2.webp",
       "alt": "Tre wax melt in cera di soia a forma di margherita rosa con cuore al centro"
+    },
+    {
+      "immagine": "/images/prodotti/eskimo-kiss-margherite-rosa-1.webp",
+      "alt": "Busta rosa olografica con 3 wax melt a margherita rosa con cuore centrale"
     }
   ],
   "nuovo": true,
