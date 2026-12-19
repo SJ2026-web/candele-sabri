@@ -13,7 +13,7 @@ const attivo = (href: string) => path === href || (href !== '/' && path.startsWi
 <header class="hd">
   <div class="hd__bar wrap">
     <a href="/" class="hd__logo" aria-label="Intrecci d’Essenze – Home">
-      <img src="/images/logo/logo-320.webp" width="320" height="209" alt="Intrecci d’Essenze – Creazioni in cera di soia" />
+      <img src="/images/logo/logo2-320.webp" width="320" height="273" alt="Intrecci d’Essenze – Creazioni in cera di soia" />
     </a>
     <a href="/carrello/" class="hd__cart" aria-label="Carrello">
       <Icon name="borsa" /><span class="hd__badge" hidden>0</span>
@@ -35,7 +35,7 @@ const attivo = (href: string) => path === href || (href !== '/' && path.startsWi
 <style>
   .hd { background: rgba(250, 246, 240, 0.94); backdrop-filter: saturate(140%) blur(8px); -webkit-backdrop-filter: saturate(140%) blur(8px); border-bottom: 1px solid var(--linea); position: sticky; top: 0; z-index: 50; }
   .hd__bar { display: flex; align-items: center; justify-content: center; padding-block: 0.55rem; position: relative; }
-  .hd__logo img { width: 128px; height: auto; }
+  .hd__logo img { width: 104px; height: auto; }
   .hd__toggle { position: absolute; right: 0; top: 50%; transform: translateY(-50%); background: none; border: 0; color: var(--inchiostro); padding: 0.6rem; cursor: pointer; display: none; }
   .hd__cart { position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: var(--inchiostro); padding: 0.6rem; display: block; text-decoration: none; }
   .hd__cart :global(svg) { width: 26px; height: 26px; display: block; }
@@ -47,7 +47,7 @@ const attivo = (href: string) => path === href || (href !== '/' && path.startsWi
   .hd__nav a:hover, .hd__nav a[aria-current='page'] { color: var(--malva); border-bottom-color: var(--rosa); }
 
   @media (max-width: 900px) {
-    .hd__logo img { width: 104px; }
+    .hd__logo img { width: 86px; }
     .hd__toggle { display: block; }
     .hd__cart { right: 46px; }
     .hd__nav { display: none; border-top: 1px solid var(--linea); background: var(--avorio); }

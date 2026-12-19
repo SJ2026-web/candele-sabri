@@ -39,7 +39,7 @@ export const GET: APIRoute = () => {
     },
     site_url: site || undefined,
     display_url: site || undefined,
-    logo: { src: '/images/logo/logo-320.png' },
+    logo: { src: '/images/logo/logo2-320.png' },
     publish_mode: 'simple',
     media_folder: 'public/images/sito',
     public_folder: '/images/sito',

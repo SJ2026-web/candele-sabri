@@ -21,7 +21,7 @@ const org = {
   name: settings.nomeMarchio,
   description: settings.sottotitolo,
   url: new URL('/', Astro.site).href,
-  logo: new URL('/images/logo/logo-640.png', Astro.site).href,
+  logo: new URL('/images/logo/logo2-640.png', Astro.site).href,
   ...(instagramUrl ? { sameAs: [instagramUrl] } : {}),
 };
 const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
