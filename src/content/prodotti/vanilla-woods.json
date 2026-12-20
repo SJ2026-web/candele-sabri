@@ -1,0 +1,26 @@
+{
+  "nome": "Vanilla Woods",
+  "categoria": "cere",
+  "creatrice": "sabrina",
+  "codice": "S-WAX-022",
+  "profumazione": "Vanilla Woods",
+  "note": "Testa: orchidea di vaniglia, rosa, giglio, ylang ylang, eliotropio. Cuore: noce moscata, chiodi di garofano, foglie di cannella, pepe, cardamomo. Fondo: ambra, fava tonka, sandalo, patchouli.",
+  "peso": 55,
+  "prezzo": 5.5,
+  "descrizione": "Una fragranza calda, avvolgente e raffinata, in cui delicati accordi floreali incontrano note speziate di cannella, noce moscata e chiodi di garofano.\n\nUn fondo dolce e legnoso di ambra, fava tonka, sandalo e patchouli regala un’atmosfera intima e accogliente.",
+  "disponibilita": "disponibile",
+  "foto": [
+    {
+      "immagine": "/images/prodotti/vanilla-woods-1.webp",
+      "alt": "Wax melt in cera di soia a forma di fiore, color caramello decorato con fiorellini bianchi, nella confezione trasparente"
+    }
+  ],
+  "nuovo": true,
+  "pubblicato": true,
+  "archiviato": false,
+  "composizione": "Realizzata artigianalmente con cera di soia EcoSoya e fragranze di alta qualità.",
+  "modalitaUso": "Posizionare la cera profumata nell’apposito bruciatore per wax melts e lasciarla sciogliere per diffondere la fragranza nell’ambiente. Non aggiungere acqua.",
+  "avvertenze": "Avvertenze\nTenere fuori dalla portata di bambini e animali domestici. Non ingerire. Evitare il contatto con la pelle e gli occhi. Non lasciare il bruciatore acceso incustodito. Tenere lontano da materiali infiammabili. Non spostare il bruciatore quando la cera è calda. Utilizzare in ambienti ben ventilati.\n\nProdotto destinato esclusivamente alla profumazione degli ambienti.\n\nInformazioni di sicurezza (CLP)\nATTENZIONE. Contiene: aldeide cinnamica, alcol benzilico.",
+  "ordine": 610,
+  "quantita": 4
+}
