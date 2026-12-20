@@ -1,5 +1,5 @@
 {
-  "nome": "Apple & Cinnamon – stella di Natale",
+  "nome": "Apple & Cinnamon – stella",
   "categoria": "candele",
   "creatrice": "sabrina",
   "codice": "S-CAN-005",
@@ -12,7 +12,7 @@
   "foto": [
     {
       "immagine": "/images/prodotti/apple-cinnamon-stella-di-natale-1.webp",
-      "alt": "Candela in cera di soia in vasetto bianco con stella di Natale rossa glitterata"
+      "alt": "Candela in cera di soia in vasetto bianco con stella rossa glitterata"
     }
   ],
   "nuovo": true,
