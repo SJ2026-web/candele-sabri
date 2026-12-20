@@ -1,0 +1,26 @@
+{
+  "nome": "Apple & Cinnamon – stella di Natale",
+  "categoria": "candele",
+  "creatrice": "sabrina",
+  "codice": "S-CAN-005",
+  "profumazione": "Apple & Cinnamon (Mela e Cannella)",
+  "note": "Testa: mela. Cuore: cannella, noce moscata, chiodi di garofano, muschio.",
+  "peso": 130,
+  "prezzo": 16,
+  "descrizione": "Lasciati avvolgere dalla magia di una fragranza calda, dolce e speziata, che ricorda il profumo delle mele appena sfornate e l’atmosfera incantata del Natale.\n\nLe dolci note fruttate della mela si intrecciano con la cannella, la noce moscata e i chiodi di garofano, accompagnate da delicate sfumature di muschio.\n\nUna fragranza perfetta per regalare alla tua casa un’atmosfera accogliente, avvolgente e ricca di calore.\n\nFamiglia olfattiva: fruttata, speziata, gourmand.\n\nFragranza vegana e cruelty free.",
+  "disponibilita": "disponibile",
+  "foto": [
+    {
+      "immagine": "/images/prodotti/apple-cinnamon-stella-di-natale-1.webp",
+      "alt": "Candela in cera di soia in vasetto bianco con stella di Natale rossa glitterata"
+    }
+  ],
+  "nuovo": true,
+  "pubblicato": true,
+  "archiviato": false,
+  "avvertenze": "Avvertenze\nNon lasciare mai la candela accesa incustodita. Tenere fuori dalla portata di bambini e animali domestici. Posizionare su una superficie stabile e resistente al calore, lontano da materiali infiammabili e correnti d'aria. Non spostare la candela quando è accesa o la cera è ancora calda. Utilizzare in ambienti ben ventilati.\n\nProdotto destinato esclusivamente alla profumazione degli ambienti.\n\nInformazioni di sicurezza (CLP)\nATTENZIONE. Può provocare una reazione allergica cutanea (H317). Contiene: Cinnamal, Eugenol, Limonene, Methylcinnamic aldehyde.",
+  "ordine": 590,
+  "quantita": 2,
+  "composizione": "Realizzata artigianalmente con cera di soia EcoSoya e fragranze di alta qualità.",
+  "modalitaUso": "Alla prima accensione lasciare bruciare finché tutta la superficie è sciolta. Accorciare lo stoppino a circa 5 mm prima di ogni accensione. Non lasciare accesa per più di 3–4 ore di seguito."
+}
