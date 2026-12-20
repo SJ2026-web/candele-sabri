@@ -11,12 +11,12 @@
   "disponibilita": "disponibile",
   "foto": [
     {
-      "immagine": "/images/prodotti/vanilla-woods-margherite-1.webp",
-      "alt": "Tre wax melt in cera di soia a forma di margherita, color caramello con glitter, nella busta trasparente"
-    },
-    {
       "immagine": "/images/prodotti/vanilla-woods-margherite-2.webp",
       "alt": "Wax melt Vanilla Woods a forma di margherita con glitter, vista ravvicinata"
+    },
+    {
+      "immagine": "/images/prodotti/vanilla-woods-margherite-1.webp",
+      "alt": "Tre wax melt in cera di soia a forma di margherita, color caramello con glitter, nella busta trasparente"
     }
   ],
   "nuovo": true,

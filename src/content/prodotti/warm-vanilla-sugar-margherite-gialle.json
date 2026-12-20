@@ -11,12 +11,12 @@
   "disponibilita": "disponibile",
   "foto": [
     {
-      "immagine": "/images/prodotti/warm-vanilla-sugar-margherite-gialle-busta.webp",
-      "alt": "Confezione di 3 wax melt a margherita Warm Vanilla Sugar in busta olografica con etichetta"
-    },
-    {
       "immagine": "/images/prodotti/warm-vanilla-sugar-margherite-gialle-1.webp",
       "alt": "Wax melt in cera di soia a forma di margherita, color giallo con sfumature rosa perlate"
+    },
+    {
+      "immagine": "/images/prodotti/warm-vanilla-sugar-margherite-gialle-busta.webp",
+      "alt": "Confezione di 3 wax melt a margherita Warm Vanilla Sugar in busta olografica con etichetta"
     }
   ],
   "nuovo": true,
