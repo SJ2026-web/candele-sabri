@@ -2,11 +2,12 @@
 // Riquadro d'ordine: quantità, prezzo totale e pulsante WhatsApp verso la creatrice del prodotto.
 // Senza JavaScript il pulsante funziona comunque (quantità 1).
 import Icon from './Icon.astro';
-import { type Prodotto, settings, linkWhatsApp, numeroWhatsApp, messaggioOrdine, modelloMessaggio, formatPrezzo, nomeCreatrice } from '../lib/site';
+import { type Prodotto, settings, linkWhatsApp, numeroWhatsApp, messaggioOrdine, modelloMessaggio, prezzoProdotto, nomeCreatrice, cereAScelta, prezzoConfezione, urlProdotto, formatPrezzo, etichettaStato } from '../lib/site';
 interface Props { p: Prodotto }
 const { p } = Astro.props;
 const numero = numeroWhatsApp(p.creatrice);
 const href = linkWhatsApp(p.creatrice, messaggioOrdine(p, 1));
+const cere = cereAScelta(p);
 const nota = ((settings as any).notaPagamento || '').replace('{creatrice}', nomeCreatrice(p.creatrice));
 ---
 <div
@@ -19,6 +20,29 @@ const nota = ((settings as any).notaPagamento || '').replace('{creatrice}', nome
   data-max={p.quantita ?? 99}
   data-slug={p.slug}
 >
+  {cere.length > 0 && (
+    <div class="ob__scelta">
+      <label class="ob__label" for="ob-cera">Scegli la cera</label>
+      <select class="ob__select" id="ob-cera" autocomplete="off">
+        <option value="">Seleziona…</option>
+        {cere.map((c) => (
+          <option
+            value={c.slug}
+            data-prezzo={prezzoConfezione(p, c)}
+            data-nome={c.nome}
+            data-codice={c.codice}
+            data-max={c.quantita ?? 99}
+            data-img={c.foto[0]?.immagine || ''}
+            data-alt={c.foto[0]?.alt || c.nome}
+            data-url={urlProdotto(c)}
+            data-info={[c.peso && `${c.peso} g`, etichettaStato(c)].filter(Boolean).join(' · ')}
+          >{[c.nome, c.peso && `${c.peso} g`, formatPrezzo(prezzoConfezione(p, c))].filter(Boolean).join(' · ')}</option>
+        ))}
+      </select>
+      <p class="ob__cera" aria-live="polite" hidden><span></span> · <a target="_blank" rel="noopener">Scheda e avvertenze della cera</a></p>
+      <p class="ob__err" role="alert" hidden>Scegli prima la cera da mettere nella confezione.</p>
+    </div>
+  )}
   {p.disponibile && (
     <div class="ob__row">
       <span class="ob__label" id="ob-q-label">Quantità</span>
@@ -32,7 +56,7 @@ const nota = ((settings as any).notaPagamento || '').replace('{creatrice}', nome
   {p.disponibile && (
     <div class="ob__row ob__row--total">
       <span class="ob__label">{p.prezzo === null ? 'Prezzo' : 'Totale'}</span>
-      <span class="ob__total" aria-live="polite">{formatPrezzo(p.prezzo)}</span>
+      <span class="ob__total" aria-live="polite">{prezzoProdotto(p)}</span>
     </div>
   )}
 
@@ -65,6 +89,11 @@ const nota = ((settings as any).notaPagamento || '').replace('{creatrice}', nome
   .ob { max-width: 420px; margin: 0 auto; background: var(--bianco); border: 1px solid var(--linea); border-radius: var(--r); padding: 1.1rem 1.2rem 1.2rem; }
   .ob__row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.35rem 0; }
   .ob__row--total { border-top: 1px solid var(--linea); margin-top: 0.5rem; padding-top: 0.8rem; margin-bottom: 0.9rem; }
+  .ob__scelta { padding: 0.35rem 0 0.7rem; border-bottom: 1px solid var(--linea); margin-bottom: 0.5rem; text-align: left; }
+  .ob__select { display: block; width: 100%; height: 48px; margin-top: 0.5rem; padding: 0 0.8rem; font: inherit; font-size: 1rem; color: var(--inchiostro); background: var(--bianco); border: 1px solid var(--cipria); border-radius: 10px; text-overflow: ellipsis; }
+  .ob__cera { font-size: 0.85rem; color: #8d7b83; margin: 0.6rem 0 0; }
+  .ob__cera a { color: var(--malva); }
+  .ob__err { font-size: 0.9rem; color: #a33a3a; margin: 0.6rem 0 0; }
   .ob__label { font-size: 0.74rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--rosa); }
   .ob__qty { display: inline-flex; align-items: center; border: 1px solid var(--cipria); border-radius: 99px; overflow: hidden; }
   .ob__step { width: 44px; height: 44px; border: 0; background: transparent; color: var(--malva); font-size: 1.3rem; cursor: pointer; }
@@ -81,7 +110,7 @@ const nota = ((settings as any).notaPagamento || '').replace('{creatrice}', nome
 </style>
 
 <script>
-  import { aggiungi } from '../lib/carrello';
+  import { aggiungi, SEP } from '../lib/carrello';
   const fmt = (v: number) => 'CHF ' + v.toLocaleString('de-CH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   document.querySelectorAll<HTMLElement>('.ob').forEach((box) => {
     const input = box.querySelector<HTMLInputElement>('.ob__input');
@@ -90,13 +119,43 @@ const nota = ((settings as any).notaPagamento || '').replace('{creatrice}', nome
     const add = box.querySelector<HTMLButtonElement>('.ob__add');
     const done = box.querySelector<HTMLElement>('.ob__done');
     if (!input) return;
-    const { numero = '', prezzo = '', nome = '', codice = '', modello = '', max = '99', slug = '' } = box.dataset;
-    const massimo = Math.max(1, Number(max) || 99);
-    const p = prezzo === '' ? null : Number(prezzo);
+    const { numero = '', modello = '' } = box.dataset;
+    let { prezzo = '', nome = '', codice = '', max = '99', slug = '' } = box.dataset;
+    let massimo = Math.max(1, Number(max) || 99);
+    let p = prezzo === '' ? null : Number(prezzo);
+    // Confezione con cera a scelta: prezzo, codice e pezzi disponibili seguono la cera selezionata.
+    const scelta = box.querySelector<HTMLSelectElement>('.ob__select');
+    const err = box.querySelector<HTMLElement>('.ob__err');
+    const info = box.querySelector<HTMLElement>('.ob__cera');
+    const base = { nome, codice, slug, totale: total?.textContent || '', href: btn?.href || '' };
+    const manca = () => {
+      if (!scelta || scelta.value) return false;
+      if (err) err.hidden = false;
+      scelta.focus();
+      return true;
+    };
+    const applica = () => {
+      if (!scelta) return;
+      const o = scelta.selectedOptions[0]?.dataset || {};
+      if (done) done.hidden = true;
+      if (scelta.value) {
+        if (err) err.hidden = true;
+        p = Number(o.prezzo); massimo = Math.max(1, Number(o.max) || 99);
+        nome = `${base.nome}: ${o.nome}`; codice = `${base.codice} + ${o.codice}`; slug = base.slug + SEP + scelta.value;
+      }
+      if (info) {
+        info.hidden = !scelta.value;
+        info.querySelector('span')!.textContent = o.info || '';
+        info.querySelector('a')!.href = o.url || '#';
+      }
+      document.dispatchEvent(new CustomEvent('cera-scelta', { detail: { img: o.img || '', alt: o.alt || '' } }));
+      update();
+    };
     const update = () => {
       let q = Math.round(Number(input.value) || 1);
       q = Math.min(massimo, Math.max(1, q));
       input.value = String(q);
+      if (scelta && !scelta.value) { if (total) total.textContent = base.totale; if (btn) btn.href = base.href; return; }
       const tot = p === null ? 'da comunicare' : q > 1 ? `${fmt(p * q)} (${q} × ${fmt(p)})` : fmt(p);
       if (total) total.innerHTML = p === null ? 'Su richiesta' : q > 1 ? `${fmt(p * q)}<small>${q} × ${fmt(p)}</small>` : fmt(p);
       if (btn && numero) {
@@ -108,9 +167,15 @@ const nota = ((settings as any).notaPagamento || '').replace('{creatrice}', nome
       b.addEventListener('click', () => { input.value = String((Number(input.value) || 1) + Number(b.dataset.step)); update(); }),
     );
     add?.addEventListener('click', () => {
-      aggiungi(slug, Math.round(Number(input.value) || 1), massimo);
-      if (done) done.hidden = false;
+      if (manca()) return;
+      const n = aggiungi(slug, Math.round(Number(input.value) || 1), massimo);
+      if (done) {
+        done.firstChild!.textContent = n > 0 ? 'Aggiunto al carrello · ' : 'Hai già nel carrello tutti i pezzi disponibili · ';
+        done.hidden = false;
+      }
     });
+    btn?.addEventListener('click', (e) => { if (manca()) e.preventDefault(); });
+    scelta?.addEventListener('change', applica);
     input.addEventListener('input', () => { if (input.value !== '') update(); });
     input.addEventListener('change', update);
     update();

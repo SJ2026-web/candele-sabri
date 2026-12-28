@@ -4,7 +4,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Icon from '../../components/Icon.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import OrderBox from '../../components/OrderBox.astro';
-import { prodotti, categoriaById, formatPrezzo, nomeCreatrice, urlProdotto, settings, etichettaStato, type Prodotto } from '../../lib/site';
+import { prodotti, categoriaById, prezzoProdotto, cereAScelta, prezzoConfezione, nomeCreatrice, urlProdotto, settings, etichettaStato, type Prodotto } from '../../lib/site';
 
 export function getStaticPaths() {
   return prodotti.map((p) => ({ params: { categoria: categoriaById(p.categoria)!.slug, slug: p.slug }, props: { p } }));
@@ -13,7 +13,8 @@ const { p } = Astro.props as { p: Prodotto };
 const cat = categoriaById(p.categoria)!;
 const correlati = prodotti.filter((x) => x.categoria === p.categoria && x.slug !== p.slug).slice(0, 4);
 const titolo = `${p.nome} – ${cat.singolare} in cera di soia | Intrecci d’Essenze`;
-const desc = [`${cat.singolare} ${p.nome}`, p.note && `Note olfattive: ${p.note.replace(/\.$/, '')}`, p.peso ? `${p.peso} g` : '', 'Fatta a mano in Ticino. Ordina su WhatsApp.']
+const prezziScelta = cereAScelta(p).map((c) => prezzoConfezione(p, c));
+const desc = [p.supplemento !== null ? `${p.nome}: scegli la fragranza, la confezioniamo noi` : `${cat.singolare} ${p.nome}`, p.note && `Note olfattive: ${p.note.replace(/\.$/, '')}`, p.peso ? `${p.peso} g` : '', 'Fatta a mano in Ticino. Ordina su WhatsApp.']
   .filter(Boolean).join('. ').replace(/\.\./g, '.').slice(0, 158);
 
 const ld: Record<string, unknown> = {
@@ -28,7 +29,10 @@ const ld: Record<string, unknown> = {
   ...(p.peso ? { weight: { '@type': 'QuantitativeValue', value: p.peso, unitCode: 'GRM' } } : {}),
   ...(p.prezzo !== null ? {
     offers: {
-      '@type': 'Offer', price: p.prezzo.toFixed(2), priceCurrency: 'CHF', url: new URL(urlProdotto(p), Astro.site).href,
+      ...(prezziScelta.length
+        ? { '@type': 'AggregateOffer', lowPrice: Math.min(...prezziScelta).toFixed(2), highPrice: Math.max(...prezziScelta).toFixed(2), offerCount: prezziScelta.length }
+        : { '@type': 'Offer', price: p.prezzo.toFixed(2) }),
+      priceCurrency: 'CHF', url: new URL(urlProdotto(p), Astro.site).href,
       availability: p.stato === 'ordinazione' ? 'https://schema.org/MadeToOrder' : p.stato === 'abreve' ? 'https://schema.org/BackOrder' : p.stato === 'esaurito' ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
     },
   } : {}),
@@ -46,13 +50,16 @@ const ld: Record<string, unknown> = {
           <div class="pd__ph"><Icon name={p.categoria} /><span>Fotografia in arrivo</span></div>
         )}
       </div>
-      {p.foto.length > 1 && (
+      {(p.foto.length > 1 || prezziScelta.length > 0) && (
         <div class="pd__thumbs">
           {p.foto.map((f, i) => (
             <button type="button" class:list={['pd__thumb', i === 0 && 'is-on']} data-src={f.immagine} data-alt={f.alt || `${cat.singolare} ${p.nome}`} aria-label={`Foto ${i + 1}`}>
               <img src={f.immagine} alt="" width="120" height="120" loading="lazy" />
             </button>
           ))}
+          {prezziScelta.length > 0 && (
+            <button type="button" class="pd__thumb" id="pd-cera" aria-label="Foto della cera scelta" hidden><img alt="" width="120" height="120" /></button>
+          )}
         </div>
       )}
     </div>
@@ -60,7 +67,7 @@ const ld: Record<string, unknown> = {
     <div class="pd__info">
       <p class="eyebrow">{cat.singolare}{p.bozza && <span class="pd__draft">Bozza – non pubblicato</span>}</p>
       <h1>{p.nome}</h1>
-      <p class="pd__price">{formatPrezzo(p.prezzo)}</p>
+      <p class="pd__price">{prezzoProdotto(p)}</p>
       <p class:list={['pd__av', (p.stato === 'esaurito' || p.stato === 'abreve') && 'is-off', p.stato === 'ordinazione' && 'is-order']}>{etichettaStato(p, true)}</p>
 
       {p.descrizione && <div class="pd__desc">{p.descrizione.split(/\n{2,}/).map((t) => <p>{t}</p>)}</div>}
@@ -69,7 +76,7 @@ const ld: Record<string, unknown> = {
         {p.profumazione && <><dt>Profumazione</dt><dd>{p.profumazione}</dd></>}
         {p.note && <><dt>Note olfattive</dt><dd>{p.note}</dd></>}
         {p.peso && <><dt>Peso netto</dt><dd>{p.peso} g</dd></>}
-        <dt>Prezzo</dt><dd>{formatPrezzo(p.prezzo)}</dd>
+        <dt>Prezzo</dt><dd>{prezzoProdotto(p)}</dd>
         {p.codice && <><dt>Codice</dt><dd>{p.codice}</dd></>}
         <dt>Creatrice</dt><dd>{nomeCreatrice(p.creatrice)}</dd>
         <dt>Disponibilità</dt><dd>{etichettaStato(p, true)}</dd>
@@ -151,5 +158,16 @@ const ld: Record<string, unknown> = {
       main.alt = b.dataset.alt || main.alt;
       document.querySelectorAll('.pd__thumb').forEach((x) => x.classList.toggle('is-on', x === b));
     });
+  });
+  // Confezione con cera a scelta: mostra la foto della cera selezionata.
+  document.addEventListener('cera-scelta', (e) => {
+    const { img, alt } = (e as CustomEvent<{ img: string; alt: string }>).detail;
+    const t = document.getElementById('pd-cera') as HTMLButtonElement | null;
+    if (!t) return;
+    if (!img) { t.hidden = true; document.querySelector<HTMLButtonElement>('.pd__thumb')?.click(); return; }
+    t.dataset.src = img; t.dataset.alt = alt;
+    t.querySelector('img')!.src = img;
+    t.hidden = false;
+    t.click();
   });
 </script>

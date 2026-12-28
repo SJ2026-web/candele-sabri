@@ -82,6 +82,7 @@ export const GET: APIRoute = () => {
           f('note', TX('Note olfattive', { required: false, hint: 'Es. Abete, pino, foglie verdi, legni e incenso.' })),
           f('peso', { label: 'Peso netto (grammi)', widget: 'number', value_type: 'int', required: false, min: 1 }),
           f('prezzo', { label: 'Prezzo (CHF)', widget: 'number', value_type: 'float', required: false, min: 0, step: 0.5, hint: 'Vuoto = “Prezzo su richiesta”' }),
+          f('supplementoConfezione', { label: 'Confezione con cera a scelta: supplemento (CHF)', widget: 'number', value_type: 'float', required: false, min: 0, step: 0.5, hint: 'Solo per confezioni in cui il cliente sceglie la cera: prezzo = cera + supplemento. Lasciare vuoto per tutti gli altri prodotti.' }),
           f('descrizione', TX('Descrizione (facoltativa)', { required: false })),
           f('disponibilita', { label: 'Disponibilità', widget: 'select', default: 'disponibile', options: [{ label: 'Disponibile (pronto)', value: 'disponibile' }, { label: 'Su ordinazione', value: 'ordinazione' }, { label: 'Esaurito (non ordinabile)', value: 'esaurito' }] }),
           f('quantita', { label: 'Pezzi disponibili', widget: 'number', value_type: 'int', min: 0, required: false, hint: 'Vuoto = non gestita. 0 = “Disponibile a breve”. Con un numero compare “Disponibili ultimi N pezzi”.' }),

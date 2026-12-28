@@ -63,6 +63,8 @@ export interface Prodotto {
   avvertenze: string;
   ordine: number | null;
   bozza: boolean;
+  /** confezione con cera a scelta: CHF aggiunti al prezzo della cera; null = prodotto normale */
+  supplemento: number | null;
 }
 
 const files = import.meta.glob<{ default: any }>('../content/prodotti/*.json', { eager: true });
@@ -97,6 +99,7 @@ const tutti: Prodotto[] = Object.entries(files).map(([path, mod]) => {
     avvertenze: String(d.avvertenze || ''),
     ordine: num(d.ordine),
     bozza: d.pubblicato === false,
+    supplemento: num(d.supplementoConfezione),
   };
 });
 
@@ -113,12 +116,30 @@ export const prodotti: Prodotto[] = tutti
   // Le creazioni più nuove (numero d'ordine più alto) compaiono per prime.
   .sort((a, b) => (b.ordine ?? 0) - (a.ordine ?? 0) || a.nome.localeCompare(b.nome, 'it'));
 
+/** Cere che si possono scegliere per una confezione: disponibili, con prezzo, della stessa creatrice. */
+export const cereAScelta = (p: Prodotto): Prodotto[] =>
+  p.supplemento === null ? [] : prodotti
+    .filter((c) => c.categoria === 'cere' && c.creatrice === p.creatrice && c.disponibile && c.prezzo !== null)
+    .sort((a, b) => a.nome.localeCompare(b.nome, 'it'));
+export const prezzoConfezione = (p: Prodotto, cera: Prodotto) => Math.round((cera.prezzo! + p.supplemento!) * 100) / 100;
+
+// Per queste confezioni il prezzo mostrato è quello di partenza; senza cere disponibili non si possono ordinare.
+for (const p of prodotti) {
+  if (p.supplemento === null) continue;
+  const prezzi = cereAScelta(p).map((c) => prezzoConfezione(p, c));
+  p.prezzo = prezzi.length ? Math.min(...prezzi) : null;
+  if (!prezzi.length) { p.disponibile = false; p.stato = 'abreve'; }
+}
+
 export const prodottiDi = (cat: CategoriaId) => prodotti.filter((p) => p.categoria === cat);
 
 export const urlProdotto = (p: Prodotto) => `/${categoriaById(p.categoria)!.slug}/${p.slug}/`;
 
 export const formatPrezzo = (v: number | null) =>
   v === null ? 'Prezzo su richiesta' : `CHF ${v.toLocaleString('de-CH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+/** Come formatPrezzo, con “da” quando il prezzo dipende dalla cera scelta. */
+export const prezzoProdotto = (p: Prodotto) => (p.supplemento !== null && p.prezzo !== null ? 'da ' : '') + formatPrezzo(p.prezzo);
 
 export const nomeCreatrice = (id: CreatriceId) => settings.creatrici[id]?.nome || id;
 
@@ -160,10 +181,10 @@ export const modelloMessaggio = (p: Prodotto): string =>
 export const messaggioOrdine = (p: Prodotto, quantita = 1) => {
   const modello = modelloMessaggio(p);
   return modello
-    .replaceAll('{nome}', p.nome)
+    .replaceAll('{nome}', p.supplemento !== null ? `${p.nome} (cera da scegliere)` : p.nome)
     .replaceAll('{codice}', p.codice || '—')
     .replaceAll('{quantita}', String(quantita))
-    .replaceAll('{totale}', formatTotale(p.prezzo, quantita));
+    .replaceAll('{totale}', p.supplemento !== null ? 'in base alla cera scelta' : formatTotale(p.prezzo, quantita));
 };
 
 export const instagramUrl = settings.instagram ? `https://www.instagram.com/${settings.instagram.replace(/^@/, '')}/` : '';

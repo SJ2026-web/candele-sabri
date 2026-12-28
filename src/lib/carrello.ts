@@ -14,11 +14,21 @@ export const salva = (righe: Riga[]) => {
   window.dispatchEvent(new CustomEvent('carrello'));
 };
 
-export const aggiungi = (s: string, q: number, max: number) => {
+// Una confezione con cera a scelta è salvata come “confezione~cera”: i pezzi sono quelli della cera,
+// quindi cera sfusa e cera confezionata contano insieme sulla stessa disponibilità.
+export const SEP = '~';
+export const scorta = (s: string) => s.split(SEP).pop()!;
+export const inCarrello = (righe: Riga[], s: string) => righe.filter((x) => scorta(x.s) === scorta(s)).reduce((n, x) => n + x.q, 0);
+
+/** Aggiunge al carrello e restituisce quanti pezzi sono stati davvero aggiunti. */
+export const aggiungi = (s: string, q: number, max: number): number => {
   const righe = leggi();
+  const n = Math.min(q, max - inCarrello(righe, s));
+  if (n < 1) return 0;
   const r = righe.find((x) => x.s === s);
-  if (r) r.q = Math.min(max, r.q + q); else righe.push({ s, q: Math.min(max, q) });
+  if (r) r.q += n; else righe.push({ s, q: n });
   salva(righe);
+  return n;
 };
 
 export const conta = () => leggi().reduce((n, r) => n + r.q, 0);

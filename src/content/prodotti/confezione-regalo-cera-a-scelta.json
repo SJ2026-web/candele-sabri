@@ -1,0 +1,26 @@
+{
+  "nome": "Confezione regalo con cera a scelta",
+  "categoria": "regalo",
+  "creatrice": "sabrina",
+  "codice": "S-REG-007",
+  "profumazione": "A scelta tra le cere di Sabrina",
+  "note": "",
+  "peso": null,
+  "prezzo": null,
+  "supplementoConfezione": 2,
+  "descrizione": "Un pensiero profumato, già pronto da regalare.\n\nScegli dal menu la cera da sciogliere che preferisci: la riceverai nella confezione regalo bianca con finestra trasparente, come nella foto.\n\nIl prezzo comprende la cera e la confezione e varia in base alla cera scelta.\n\nLa foto è indicativa: forma e colore dipendono dalla cera che scegli.",
+  "disponibilita": "disponibile",
+  "foto": [
+    {
+      "immagine": "/images/prodotti/confezione-regalo-cera-a-scelta-1.webp",
+      "alt": "Confezione regalo bianca con finestra trasparente e due cere profumate gialle a forma di fiore"
+    }
+  ],
+  "nuovo": true,
+  "pubblicato": true,
+  "archiviato": false,
+  "avvertenze": "Avvertenze\nTenere fuori dalla portata di bambini e animali domestici. Non ingerire. Evitare il contatto con la pelle e gli occhi. Non lasciare il bruciatore acceso incustodito. Tenere lontano da materiali infiammabili. Non spostare il bruciatore quando la cera è calda. Utilizzare in ambienti ben ventilati.\n\nProdotto destinato esclusivamente alla profumazione degli ambienti.",
+  "ordine": 650,
+  "composizione": "Realizzata artigianalmente con cera di soia EcoSoya e fragranze di alta qualità.",
+  "modalitaUso": "Posizionare la cera profumata nell’apposito bruciatore per wax melts e lasciarla sciogliere per diffondere la fragranza nell’ambiente. Non aggiungere acqua."
+}
