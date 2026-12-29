@@ -14,7 +14,7 @@ const cat = categoriaById(p.categoria)!;
 const correlati = prodotti.filter((x) => x.categoria === p.categoria && x.slug !== p.slug).slice(0, 4);
 const titolo = `${p.nome} – ${cat.singolare} in cera di soia | Intrecci d’Essenze`;
 const prezziScelta = cereAScelta(p).map((c) => prezzoConfezione(p, c));
-const desc = [p.supplemento !== null ? `${p.nome}: scegli la fragranza, la confezioniamo noi` : `${cat.singolare} ${p.nome}`, p.note && `Note olfattive: ${p.note.replace(/\.$/, '')}`, p.peso ? `${p.peso} g` : '', 'Fatta a mano in Ticino. Ordina su WhatsApp.']
+const desc = [p.supplemento !== null ? `${p.nome}: scegli la fragranza, la confezioniamo noi` : `${cat.singolare} ${p.nome}`, p.note && `Note olfattive: ${p.note.replace(/\.$/, '')}`, p.peso ? `${p.peso} g` : '', 'Fatta a mano. Ordina su WhatsApp.']
   .filter(Boolean).join('. ').replace(/\.\./g, '.').slice(0, 158);
 
 const ld: Record<string, unknown> = {

@@ -11,7 +11,7 @@ export function getStaticPaths() {
 }
 const { c } = Astro.props as { c: Categoria };
 const items = prodottiDi(c.id);
-const desc = `${c.titolo} in cera di soia fatte a mano in Ticino da Intrecci d’Essenze. ${c.intro}`.slice(0, 158);
+const desc = `${c.titolo} in cera di soia fatte a mano da Intrecci d’Essenze. ${c.intro}`.slice(0, 158);
 ---
 <Base title={`${c.titolo} in cera di soia – Intrecci d’Essenze`} description={desc}>
   <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Creazioni', href: '/creazioni/' }, { label: c.titolo }]} />
