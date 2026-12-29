@@ -23,7 +23,7 @@ import { settings, instagramUrl, creatriciAttive as creatrici } from '../lib/sit
     <p>{c.nota}</p>
     {instagramUrl && <p><a class="ig" href={instagramUrl} target="_blank" rel="noopener"><Icon name="instagram" />Instagram @{settings.instagram}</a></p>}
     {settings.email && <p>Email: <a href={`mailto:${settings.email}`}>{settings.email}</a></p>}
-    <p class="small">{settings.nomeMarchio} · {settings.regione}</p>
+    <p class="small">{settings.nomeMarchio}{settings.regione && ` · ${settings.regione}`}</p>
   </section>
 </Base>
 <style>

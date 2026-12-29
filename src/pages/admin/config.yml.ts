@@ -135,7 +135,7 @@ export const GET: APIRoute = () => {
           {
             name: 'generale', label: 'Contatti, WhatsApp e Instagram', file: 'src/content/impostazioni/generale.json',
             fields: [
-              f('nomeMarchio', S('Nome del marchio')), f('sottotitolo', S('Sottotitolo')), f('regione', S('Regione')),
+              f('nomeMarchio', S('Nome del marchio')), f('sottotitolo', S('Sottotitolo')), f('regione', S('Regione (facoltativa)', { required: false })),
               f('instagram', S('Profilo Instagram (senza @)', { required: false })),
               f('email', S('Email (facoltativa)', { required: false })),
               f('creatrici', {

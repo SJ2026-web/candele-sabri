@@ -7,7 +7,7 @@ const anno = new Date().getFullYear();
   <div class="wrap ft__grid">
     <div class="ft__brand">
       <img src="/images/logo/logo2-320.webp" width="320" height="273" alt="Intrecci d’Essenze" loading="lazy" />
-      <p>{settings.sottotitolo}, fatte a mano.<br />{settings.regione}</p>
+      <p>{settings.sottotitolo}, fatte a mano.{settings.regione && <><br />{settings.regione}</>}</p>
     </div>
     <div>
       <p class="ft__title">Creazioni</p>
