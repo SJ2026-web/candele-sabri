@@ -42,7 +42,6 @@ Poi **Settings → Environment Variables**: `SITE_URL` = `https://www.intreccide
 | Dati legali (nomi, indirizzo, email) | Impostazioni → Dati legali | Sezione non mostrata |
 | Condizioni di spedizione (costi, corriere, ritiro, zone) | Pagine → Spedizioni e condizioni | Testo provvisorio |
 | Revisione privacy | Pagine → Privacy | Bozza da verificare |
-| Nuovo nome Instagram | Impostazioni → Instagram | Link a @_medleyofscents_ |
 | Avvertenze di sicurezza per prodotto | Prodotti → Avvertenze | Sezione non mostrata |
 
 ## Prima di iniziare le vendite
