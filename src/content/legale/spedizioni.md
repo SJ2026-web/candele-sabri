@@ -14,7 +14,7 @@ updated: 2026-12-30
 
 I prezzi sono in franchi svizzeri (CHF) e si pagano in franchi.
 
-Per le consegne in Italia valgono i prezzi in euro: si vedono scegliendo **€ Italia** in alto nel sito. I prezzi in euro sono validi solo per consegna in Italia; per ogni altra consegna l’ordine viene confermato in franchi.
+Per le consegne in Italia valgono i prezzi in euro: si vedono scegliendo **€** in alto nel sito. I prezzi in euro sono validi solo per consegna in Italia; per ogni altra consegna l’ordine viene confermato in franchi.
 
 Il sito non riceve pagamenti: dopo la conferma dell’ordine ricevi su WhatsApp le istruzioni per pagare.
 

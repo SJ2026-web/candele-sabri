@@ -14,7 +14,7 @@ const attivo = (href: string) => path === href || (href !== '/' && path.startsWi
   <div class="hd__bar wrap">
     <div class="hd__val" role="group" aria-label="Valuta dei prezzi">
       <button type="button" data-v="chf" aria-pressed="true">CHF</button>
-      <button type="button" data-v="eur" aria-pressed="false" aria-label="Euro, per consegna in Italia">€ Italia</button>
+      <button type="button" data-v="eur" aria-pressed="false" aria-label="Euro, per consegna in Italia">€</button>
     </div>
     <a href="/" class="hd__logo" aria-label="Intrecci d’Essenze – Home">
       <img src="/images/logo/logo2-320.webp" width="320" height="273" alt="Intrecci d’Essenze – Creazioni in cera di soia" />
@@ -41,7 +41,7 @@ const attivo = (href: string) => path === href || (href !== '/' && path.startsWi
   .hd__bar { display: flex; align-items: center; justify-content: center; padding-block: 0.55rem; position: relative; }
   .hd__logo img { width: 104px; height: auto; }
   .hd__val { position: absolute; left: 0; top: 50%; transform: translateY(-50%); display: flex; border: 1px solid var(--cipria); border-radius: 99px; overflow: hidden; background: var(--bianco); }
-  .hd__val button { border: 0; background: none; font: inherit; font-size: 0.8rem; line-height: 1; color: var(--testo); padding: 0 0.8rem; height: 38px; white-space: nowrap; cursor: pointer; }
+  .hd__val button { border: 0; background: none; font: inherit; font-size: 0.8rem; line-height: 1; color: var(--testo); padding: 0 0.8rem; min-width: 44px; height: 38px; white-space: nowrap; cursor: pointer; }
   .hd__val button[aria-pressed='true'] { background: var(--malva); color: #fff; }
   .hd__val button:focus-visible { outline: 2px solid var(--inchiostro); outline-offset: -3px; }
   .hd__toggle { position: absolute; right: 0; top: 50%; transform: translateY(-50%); background: none; border: 0; color: var(--inchiostro); padding: 0.6rem; cursor: pointer; display: none; }
