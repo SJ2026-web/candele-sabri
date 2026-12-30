@@ -30,6 +30,9 @@ const rpc = async (nome: string, dati: Record<string, unknown>) => {
   if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? 'chiave' : String(r.status));
   return r.status === 204 ? null : r.json();
 };
+/** Accesso con password: restituisce un codice di sessione valido 30 giorni. */
+export const entra = (parola: string): Promise<{ esito: 'ok' | 'errata' | 'bloccato'; sessione?: string }> => rpc('gestione_entra', { parola });
+export const esci = (chiave: string) => rpc('gestione_esci', { chiave });
 export const elencoGestione = (chiave: string): Promise<RecensioneGestita[]> => rpc('gestione_elenco', { chiave });
 export const approva = (chiave: string, id: string, valore: boolean) => rpc('gestione_approva', { chiave, id_recensione: id, valore });
 export const elimina = (chiave: string, id: string) => rpc('gestione_elimina', { chiave, id_recensione: id });

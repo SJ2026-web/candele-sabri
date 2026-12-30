@@ -1,6 +1,6 @@
 ---
-// Pagina riservata: approva o elimina le recensioni. Si apre solo con il link completo della chiave (dopo il #).
-// La chiave non è nel codice: nel database c'è soltanto la sua impronta (tabella privato.impostazioni).
+// Pagina riservata: approva o elimina le recensioni. Si entra con la password oppure con il link segreto (chiave dopo il #).
+// Né password né chiave sono nel codice: nel database ci sono soltanto le loro impronte (tabella privato.impostazioni).
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 ---
@@ -8,14 +8,25 @@ import PageHead from '../components/PageHead.astro';
   <PageHead eyebrow="Pagina riservata" title="Gestione recensioni" />
   <section class="narrow gr" id="gr">
     <p class="gr__stato" role="status">Caricamento…</p>
+    <form class="gr__login" hidden>
+      <input class="sr-only" type="text" name="username" value="admin" autocomplete="username" tabindex="-1" aria-hidden="true" readonly />
+      <label for="gr-pw">Password</label>
+      <input id="gr-pw" type="password" autocomplete="current-password" maxlength="72" required />
+      <button class="btn" type="submit">Entra</button>
+    </form>
     <div class="gr__blocco" hidden><h2>Da approvare</h2><div class="gr__attesa"></div></div>
     <div class="gr__blocco" hidden><h2>Pubblicate</h2><div class="gr__online"></div></div>
+    <p class="gr__esci" hidden><button type="button" class="btn btn--ghost">Esci</button></p>
   </section>
 </Base>
 
 <style>
   .gr { padding-bottom: 4rem; }
-  .gr__stato { text-align: center; }
+  .gr__stato, .gr__esci { text-align: center; }
+  .gr__login { max-width: 360px; margin: 0 auto; background: var(--bianco); border: 1px solid var(--linea); border-radius: var(--r); padding: 1.4rem; }
+  .gr__login label { display: block; margin-bottom: 0.35rem; color: var(--inchiostro); }
+  .gr__login #gr-pw { width: 100%; padding: 0.75rem 0.9rem; font: inherit; border: 1px solid var(--cipria); border-radius: 10px; background: #fff; color: var(--inchiostro); }
+  .gr__login .btn { width: 100%; margin-top: 1rem; }
   .gr__blocco { margin-bottom: 2.4rem; }
   .gr h2 { font-size: 1.7rem; }
   .gr :global(.g) { background: var(--bianco); border: 1px solid var(--linea); border-radius: var(--r); padding: 1.2rem; margin-bottom: 1rem; overflow-wrap: anywhere; }
@@ -28,14 +39,23 @@ import PageHead from '../components/PageHead.astro';
 </style>
 
 <script>
-  import { elencoGestione, approva, elimina, type RecensioneGestita } from '../lib/recensioni';
+  import { elencoGestione, approva, elimina, entra, esci, type RecensioneGestita } from '../lib/recensioni';
   const root = document.getElementById('gr')!;
   const stato = root.querySelector<HTMLElement>('.gr__stato')!;
   const attesa = root.querySelector<HTMLElement>('.gr__attesa')!;
   const online = root.querySelector<HTMLElement>('.gr__online')!;
   const el = (tag: string, cls = '', testo = '') => { const e = document.createElement(tag); e.className = cls; e.textContent = testo; return e; };
   const dire = (t: string) => { stato.textContent = t; stato.hidden = !t; };
-  const chiave = () => location.hash.slice(1);
+  const login = root.querySelector<HTMLFormElement>('.gr__login')!;
+  const pw = root.querySelector<HTMLInputElement>('#gr-pw')!;
+  const uscita = root.querySelector<HTMLElement>('.gr__esci')!;
+  // La sessione resta su questo dispositivo; se il browser non salva dati vale fino alla chiusura della pagina.
+  const KEY = 'ie-gestione';
+  let sessione = '';
+  try { sessione = localStorage.getItem(KEY) || ''; } catch { /* non disponibile */ }
+  const ricorda = (v: string) => { sessione = v; try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch { /* non disponibile */ } };
+  const chiave = () => location.hash.slice(1) || sessione;
+  const chiedi = (t: string) => { dire(t); login.hidden = false; uscita.hidden = true; };
 
   const scheda = (r: RecensioneGestita) => {
     const c = el('article', 'g');
@@ -58,19 +78,39 @@ import PageHead from '../components/PageHead.astro';
 
   const carica = async () => {
     const vuoto = () => { attesa.replaceChildren(); online.replaceChildren(); attesa.parentElement!.hidden = online.parentElement!.hidden = true; };
-    if (!chiave()) { vuoto(); dire('Per entrare usa il tuo link riservato completo.'); return; }
+    if (!chiave()) { vuoto(); chiedi('Inserisci la password per entrare.'); return; }
     try {
       const tutte = await elencoGestione(chiave());
-      vuoto();
+      vuoto(); login.hidden = true; uscita.hidden = !sessione;
       for (const r of tutte) (r.approvata ? online : attesa).append(scheda(r));
       attesa.parentElement!.hidden = !attesa.childElementCount;
       online.parentElement!.hidden = !online.childElementCount;
       dire(attesa.childElementCount ? '' : 'Nessuna recensione da approvare.');
     } catch (e) {
       vuoto();
-      dire((e as Error).message === 'chiave' ? 'Link non valido o non più attivo.' : 'Non riesco a caricare le recensioni. Riprova tra poco.');
+      if ((e as Error).message === 'chiave') {
+        const link = !!location.hash;
+        if (link) history.replaceState(null, '', location.pathname); else ricorda('');
+        chiedi(link ? 'Link non valido. Inserisci la password per entrare.' : 'Accesso scaduto. Inserisci di nuovo la password.');
+      } else dire('Non riesco a caricare le recensioni. Riprova tra poco.');
     }
   };
+  login.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = login.querySelector('button')!;
+    btn.disabled = true;
+    try {
+      const r = await entra(pw.value);
+      if (r.esito === 'ok' && r.sessione) { pw.value = ''; ricorda(r.sessione); dire('Caricamento…'); await carica(); }
+      else { dire(r.esito === 'bloccato' ? 'Troppi tentativi sbagliati. Riprova più tardi.' : 'Password errata.'); pw.select(); }
+    } catch { dire('Accesso non riuscito. Riprova tra poco.'); }
+    btn.disabled = false;
+  });
+  uscita.querySelector('button')!.addEventListener('click', async () => {
+    const s = sessione; ricorda('');
+    try { await esci(s); } catch { /* la sessione scade da sola */ }
+    carica();
+  });
   window.addEventListener('hashchange', carica);
   carica();
 </script>
