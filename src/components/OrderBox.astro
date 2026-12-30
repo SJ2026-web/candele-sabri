@@ -163,10 +163,10 @@ const nota = ((settings as any).notaPagamento || '').replace('{creatrice}', nome
       const tot = p === null ? 'da comunicare' : q > 1 ? `${fmt(p * q)} (${q} × ${fmt(p)})` : fmt(p);
       if (total) total.innerHTML = p === null ? 'Su richiesta' : q > 1 ? `${fmt(p * q)}<small>${q} × ${fmt(p)}</small>` : fmt(p);
       if (btn && numero) {
-        const msg = modello.split('{nome}').join(nome).split('{codice}').join(codice).split('{quantita}').join(String(q)).split('{totale}').join(tot)
+        const msg = (condividi ? rigaCondividi(condividi, [{ c: codice, q }]) : '')
+          + modello.split('{nome}').join(nome).split('{codice}').join(codice).split('{quantita}').join(String(q)).split('{totale}').join(tot)
           // con la cera scelta il link mostra insieme confezione e cera
-          + (foto ? rigaFoto(scelta ? linkOrdine(ordine, [{ c: codice, q }]) : foto) : '')
-          + (condividi ? rigaCondividi(condividi, [{ c: codice, q }]) : '');
+          + (foto ? rigaFoto(scelta ? linkOrdine(ordine, [{ c: codice, q }]) : foto) : '');
         btn.href = `https://wa.me/${numero}?text=${encodeURIComponent(msg)}`;
       }
     };

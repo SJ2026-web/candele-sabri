@@ -184,13 +184,14 @@ export const modelloMessaggio = (p: Prodotto): string =>
 
 export const messaggioOrdine = (p: Prodotto, quantita = 1) => {
   const modello = modelloMessaggio(p);
-  return modello
+  const condividi = ordinabile(p) && p.codice && p.supplemento === null
+    ? rigaCondividi(new URL('/ho-comprato/', import.meta.env.SITE).href, [{ c: p.codice, q: quantita }]) : '';
+  return condividi + modello
     .replaceAll('{nome}', p.supplemento !== null ? `${p.nome} (cera da scegliere)` : p.nome)
     .replaceAll('{codice}', p.codice || '—')
     .replaceAll('{quantita}', String(quantita))
     .replaceAll('{totale}', p.supplemento !== null ? 'in base alla cera scelta' : formatTotale(p.prezzo, quantita))
-    + (ordinabile(p) ? rigaFoto(new URL(urlProdotto(p), import.meta.env.SITE).href) : '')
-    + (ordinabile(p) && p.codice && p.supplemento === null ? rigaCondividi(new URL('/ho-comprato/', import.meta.env.SITE).href, [{ c: p.codice, q: quantita }]) : '');
+    + (ordinabile(p) ? rigaFoto(new URL(urlProdotto(p), import.meta.env.SITE).href) : '');
 };
 
 export const instagramUrl = settings.instagram ? `https://www.instagram.com/${settings.instagram.replace(/^@/, '')}/` : '';
