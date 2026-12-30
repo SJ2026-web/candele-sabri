@@ -1,0 +1,88 @@
+---
+// Riepilogo fotografico di un ordine: si apre dal link contenuto nel messaggio WhatsApp.
+// Comprende anche i prodotti esauriti o archiviati, così i link dei vecchi messaggi restano leggibili.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { tutti, prodotti, urlProdotto } from '../lib/site';
+
+const visibili = new Set(prodotti.map((p) => p.slug));
+const catalogo = Object.fromEntries(
+  tutti.filter((p) => p.pubblicato && p.codice).map((p) => [p.codice, {
+    nome: p.nome,
+    prezzo: p.prezzo,
+    sup: p.supplemento,
+    img: p.foto[0]?.immagine || '',
+    url: visibili.has(p.slug) ? urlProdotto(p) : '',
+  }]),
+);
+---
+<Base title="Foto dell’ordine – Intrecci d’Essenze" description="Le creazioni scelte, con foto, codice e quantità." noindex>
+  <PageHead eyebrow="Riepilogo" title="Foto dell’ordine" />
+  <section class="wrap ord" id="ord" data-catalogo={JSON.stringify(catalogo)}>
+    <div class="ord__list"></div>
+    <p class="ord__tot" hidden><span>Totale</span><span></span></p>
+    <p class="ord__note" hidden>Prezzi attuali del sito. Questa pagina mostra solo le creazioni scelte: l’ordine si conferma su WhatsApp.</p>
+    <div class="ord__empty" hidden>
+      <p>Nessuna creazione da mostrare.</p>
+      <a class="btn" href="/creazioni/">Scopri le creazioni</a>
+    </div>
+    <noscript><p>Per vedere il riepilogo serve JavaScript attivo.</p></noscript>
+  </section>
+</Base>
+
+<style>
+  .ord { max-width: 760px; padding-bottom: 4rem; }
+  .ord :global(.o) { background: var(--bianco); border: 1px solid var(--linea); border-radius: var(--r); padding: 1rem; margin-bottom: 1.2rem; }
+  .ord :global(.o__foto) { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.6rem; }
+  .ord :global(.o__foto img) { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
+  .ord :global(.o__riga) { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-top: 0.9rem; }
+  .ord :global(.o__nome) { font-family: var(--serif); font-size: 1.3rem; line-height: 1.2; color: var(--inchiostro); }
+  .ord :global(.o__prezzo) { font-family: var(--serif); font-size: 1.2rem; white-space: nowrap; }
+  .ord :global(.o__meta) { display: block; color: #8d7b83; font-size: 0.95rem; margin-top: 0.3rem; }
+  .ord__tot { display: flex; justify-content: space-between; align-items: baseline; border-top: 2px solid var(--cipria); padding: 1rem 0.2rem 0; font-family: var(--serif); font-size: 1.6rem; }
+  .ord__note { font-size: 0.85rem; color: #8d7b83; text-align: center; }
+  .ord__empty { text-align: center; padding: 1rem 0; }
+  .ord__empty p { margin-bottom: 1.2rem; }
+  .ord [hidden] { display: none; }
+  @media (min-width: 640px) { .ord :global(.o__foto) { grid-auto-columns: minmax(0, 340px); justify-content: center; } }
+</style>
+
+<script>
+  import { fmt } from '../lib/carrello';
+  import { leggiOrdine } from '../lib/ordine';
+  type Voce = { nome: string; prezzo: number | null; sup: number | null; img: string; url: string };
+  const root = document.getElementById('ord')!;
+  const catalogo = new Map<string, Voce>(Object.entries(JSON.parse(root.dataset.catalogo || '{}')));
+  const el = (tag: string, cls = '', testo = '') => { const e = document.createElement(tag); e.className = cls; e.textContent = testo; return e; };
+  const lista = root.querySelector<HTMLElement>('.ord__list')!;
+  let totale = 0, completo = true, n = 0;
+
+  for (const { codici, q } of leggiOrdine(new URLSearchParams(location.search).get('p') || '')) {
+    const voci = codici.map((c) => catalogo.get(c)).filter((v): v is Voce => !!v);
+    if (!voci.length) { completo = false; continue; }
+    n++;
+    // confezione + cera: prezzo della cera più il supplemento della confezione
+    const [a, b] = voci;
+    const cad = voci.length < codici.length ? null : b ? (b.prezzo === null ? null : b.prezzo + (a.sup || 0)) : a.prezzo;
+    if (cad === null) completo = false; else totale += cad * q;
+
+    const box = el('article', 'o');
+    const foto = el('div', 'o__foto');
+    voci.forEach((v) => {
+      if (!v.img) return;
+      const img = document.createElement('img');
+      img.src = v.img; img.alt = v.nome; img.width = img.height = 600;
+      if (v.url) { const l = document.createElement('a'); l.href = v.url; l.append(img); foto.append(l); } else foto.append(img);
+    });
+    const riga = el('div', 'o__riga');
+    riga.append(el('span', 'o__nome', voci.map((v) => v.nome).join(': ')), el('span', 'o__prezzo', cad === null ? '' : fmt(cad * q)));
+    box.append(foto, riga, el('span', 'o__meta', `Quantità: ${q} · Cod. ${codici.join(' + ')}`));
+    lista.append(box);
+  }
+
+  root.querySelector<HTMLElement>('.ord__empty')!.hidden = n > 0;
+  root.querySelector<HTMLElement>('.ord__note')!.hidden = n === 0;
+  const tot = root.querySelector<HTMLElement>('.ord__tot')!;
+  tot.hidden = n === 0 || !completo;
+  tot.lastElementChild!.textContent = fmt(totale);
+</script>

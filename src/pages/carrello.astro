@@ -40,7 +40,7 @@ const nota = (settings as any).notaPagamento || '';
   <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Carrello' }]} />
   <PageHead eyebrow="Le tue scelte" title="Carrello" />
 
-  <section class="wrap cart" id="cart" data-catalogo={JSON.stringify(catalogo)} data-creatrici={JSON.stringify(creatrici)} data-nota={nota}>
+  <section class="wrap cart" id="cart" data-catalogo={JSON.stringify(catalogo)} data-creatrici={JSON.stringify(creatrici)} data-nota={nota} data-sito={new URL('/', Astro.site).href}>
     <div class="cart__empty" hidden>
       <p>Il carrello è vuoto.</p>
       <a class="btn" href="/creazioni/">Scopri le creazioni</a>
@@ -82,11 +82,13 @@ const nota = (settings as any).notaPagamento || '';
 </style>
 
 <script>
-  import { leggi, salva, fmt, scorta, inCarrello } from '../lib/carrello';
+  import { leggi, salva, fmt, scorta, inCarrello, SEP } from '../lib/carrello';
+  import { linkOrdine } from '../lib/ordine';
   type Voce = { nome: string; codice: string; prezzo: number; img: string; url: string; cr: string; max: number; ord: boolean };
   const root = document.getElementById('cart')!;
   const catalogo: Record<string, Voce> = JSON.parse(root.dataset.catalogo || '{}');
   const creatrici: Record<string, { nome: string; numero: string }> = JSON.parse(root.dataset.creatrici || '{}');
+  const sito = root.dataset.sito || location.origin + '/';
   const notaBase = root.dataset.nota || '';
   const waIcon = (document.getElementById('wa-icon') as HTMLTemplateElement).innerHTML;
   const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -122,7 +124,12 @@ const nota = (settings as any).notaPagamento || '';
       }).join('');
       totale += sub;
       const righeMsg = perCr[cr].map((r) => { const v = catalogo[r.s]; return `• ${v.nome} (cod. ${v.codice}) × ${r.q} = ${fmt(v.prezzo * r.q)}${v.ord ? ' – su ordinazione' : ''}`; });
-      const msg = `Buongiorno, vorrei ordinare questi prodotti:\n${righeMsg.join('\n')}\n\nTotale: ${fmt(sub)}\nSono disponibili? Grazie!`;
+      // Link alle foto: una sola creazione → la sua scheda (WhatsApp ne mostra la foto); più creazioni → riepilogo.
+      const sola = perCr[cr].length === 1 && !perCr[cr][0].s.includes(SEP);
+      const foto = sola
+        ? new URL(catalogo[perCr[cr][0].s].url, sito).href
+        : linkOrdine(new URL('/ordine/', sito).href, perCr[cr].map((r) => ({ c: catalogo[r.s].codice, q: r.q })));
+      const msg = `Buongiorno, vorrei ordinare questi prodotti:\n${righeMsg.join('\n')}\n\nTotale: ${fmt(sub)}\n${sola ? 'Foto' : 'Foto dell’ordine'}: ${foto}\n\nSono disponibili? Grazie!`;
       const btn = c.numero
         ? `<a class="btn btn--wa" href="https://wa.me/${c.numero}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${waIcon}Invia richiesta</a>
            <p class="grp__hint">${esc(notaBase.replace('{creatrice}', c.nome))}</p>`

@@ -6,7 +6,7 @@ Catalogo online di **Intrecci d’Essenze** – *Creazioni in cera di soia* (Sab
 - **Lingua:** italiano (struttura pronta per aggiungere altre lingue in futuro)
 - **Pannello di gestione:** Sveltia CMS su `/admin`, utilizzabile da iPhone, login con GitHub
 - **Hosting:** GitHub + Vercel, dominio intreccidessenze.com
-- **Ordini:** pulsante “Ordina su WhatsApp” con messaggio precompilato, verso il numero della creatrice del prodotto. Nessun pagamento online.
+- **Ordini:** pulsante “Ordina su WhatsApp” con messaggio precompilato, verso il numero della creatrice del prodotto. Nessun pagamento online. Il messaggio contiene il link alle foto: la scheda del prodotto, oppure la pagina `/ordine/` con il riepilogo di più creazioni.
 
 ## Comandi
 

@@ -2,6 +2,7 @@
 // Tutti i contenuti vivono in src/content e si modificano dal pannello /admin.
 import generale from '../content/impostazioni/generale.json';
 import categorieTesti from '../content/impostazioni/categorie.json';
+import { rigaFoto } from './ordine';
 
 export const settings = generale;
 
@@ -69,7 +70,7 @@ export interface Prodotto {
 
 const files = import.meta.glob<{ default: any }>('../content/prodotti/*.json', { eager: true });
 
-const tutti: Prodotto[] = Object.entries(files).map(([path, mod]) => {
+export const tutti: Prodotto[] = Object.entries(files).map(([path, mod]) => {
   const d = mod.default || {};
   const slug = path.split('/').pop()!.replace(/\.json$/, '');
   const num = (v: unknown) => (v === null || v === undefined || v === '' || Number.isNaN(Number(v)) ? null : Number(v));
@@ -173,6 +174,9 @@ export const etichettaStato = (p: Prodotto, lunga = false) =>
   : p.limitata ? 'Disponibilità limitata'
   : 'Disponibile';
 
+/** Si può ordinare adesso: solo in questo caso il messaggio contiene il link alla foto. */
+export const ordinabile = (p: Prodotto) => p.stato !== 'esaurito' && p.stato !== 'abreve';
+
 export const modelloMessaggio = (p: Prodotto): string =>
   p.stato === 'esaurito' || p.stato === 'abreve' ? settings.messaggioNonDisponibile
   : p.stato === 'ordinazione' ? ((settings as any).messaggioOrdinazione || settings.messaggioOrdine)
@@ -184,7 +188,8 @@ export const messaggioOrdine = (p: Prodotto, quantita = 1) => {
     .replaceAll('{nome}', p.supplemento !== null ? `${p.nome} (cera da scegliere)` : p.nome)
     .replaceAll('{codice}', p.codice || '—')
     .replaceAll('{quantita}', String(quantita))
-    .replaceAll('{totale}', p.supplemento !== null ? 'in base alla cera scelta' : formatTotale(p.prezzo, quantita));
+    .replaceAll('{totale}', p.supplemento !== null ? 'in base alla cera scelta' : formatTotale(p.prezzo, quantita))
+    + (ordinabile(p) ? rigaFoto(new URL(urlProdotto(p), import.meta.env.SITE).href) : '');
 };
 
 export const instagramUrl = settings.instagram ? `https://www.instagram.com/${settings.instagram.replace(/^@/, '')}/` : '';

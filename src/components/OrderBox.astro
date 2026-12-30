@@ -2,7 +2,7 @@
 // Riquadro d'ordine: quantità, prezzo totale e pulsante WhatsApp verso la creatrice del prodotto.
 // Senza JavaScript il pulsante funziona comunque (quantità 1).
 import Icon from './Icon.astro';
-import { type Prodotto, settings, linkWhatsApp, numeroWhatsApp, messaggioOrdine, modelloMessaggio, prezzoProdotto, nomeCreatrice, cereAScelta, prezzoConfezione, urlProdotto, formatPrezzo, etichettaStato } from '../lib/site';
+import { type Prodotto, settings, ordinabile, linkWhatsApp, numeroWhatsApp, messaggioOrdine, modelloMessaggio, prezzoProdotto, nomeCreatrice, cereAScelta, prezzoConfezione, urlProdotto, formatPrezzo, etichettaStato } from '../lib/site';
 interface Props { p: Prodotto }
 const { p } = Astro.props;
 const numero = numeroWhatsApp(p.creatrice);
@@ -19,6 +19,8 @@ const nota = ((settings as any).notaPagamento || '').replace('{creatrice}', nome
   data-modello={modelloMessaggio(p)}
   data-max={p.quantita ?? 99}
   data-slug={p.slug}
+  data-foto={ordinabile(p) ? new URL(urlProdotto(p), Astro.site).href : ''}
+  data-ordine={new URL('/ordine/', Astro.site).href}
 >
   {cere.length > 0 && (
     <div class="ob__scelta">
@@ -111,6 +113,7 @@ const nota = ((settings as any).notaPagamento || '').replace('{creatrice}', nome
 
 <script>
   import { aggiungi, SEP } from '../lib/carrello';
+  import { linkOrdine, rigaFoto } from '../lib/ordine';
   const fmt = (v: number) => 'CHF ' + v.toLocaleString('de-CH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   document.querySelectorAll<HTMLElement>('.ob').forEach((box) => {
     const input = box.querySelector<HTMLInputElement>('.ob__input');
@@ -119,7 +122,7 @@ const nota = ((settings as any).notaPagamento || '').replace('{creatrice}', nome
     const add = box.querySelector<HTMLButtonElement>('.ob__add');
     const done = box.querySelector<HTMLElement>('.ob__done');
     if (!input) return;
-    const { numero = '', modello = '' } = box.dataset;
+    const { numero = '', modello = '', foto = '', ordine = '' } = box.dataset;
     let { prezzo = '', nome = '', codice = '', max = '99', slug = '' } = box.dataset;
     let massimo = Math.max(1, Number(max) || 99);
     let p = prezzo === '' ? null : Number(prezzo);
@@ -159,7 +162,9 @@ const nota = ((settings as any).notaPagamento || '').replace('{creatrice}', nome
       const tot = p === null ? 'da comunicare' : q > 1 ? `${fmt(p * q)} (${q} × ${fmt(p)})` : fmt(p);
       if (total) total.innerHTML = p === null ? 'Su richiesta' : q > 1 ? `${fmt(p * q)}<small>${q} × ${fmt(p)}</small>` : fmt(p);
       if (btn && numero) {
-        const msg = modello.split('{nome}').join(nome).split('{codice}').join(codice).split('{quantita}').join(String(q)).split('{totale}').join(tot);
+        const msg = modello.split('{nome}').join(nome).split('{codice}').join(codice).split('{quantita}').join(String(q)).split('{totale}').join(tot)
+          // con la cera scelta il link mostra insieme confezione e cera
+          + (foto ? rigaFoto(scelta ? linkOrdine(ordine, [{ c: codice, q }]) : foto) : '');
         btn.href = `https://wa.me/${numero}?text=${encodeURIComponent(msg)}`;
       }
     };
