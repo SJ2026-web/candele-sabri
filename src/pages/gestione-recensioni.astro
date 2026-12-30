@@ -1,0 +1,76 @@
+---
+// Pagina riservata: approva o elimina le recensioni. Si apre solo con il link completo della chiave (dopo il #).
+// La chiave non è nel codice: nel database c'è soltanto la sua impronta (tabella privato.impostazioni).
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+---
+<Base title="Gestione recensioni – Intrecci d’Essenze" description="Pagina riservata." noindex>
+  <PageHead eyebrow="Pagina riservata" title="Gestione recensioni" />
+  <section class="narrow gr" id="gr">
+    <p class="gr__stato" role="status">Caricamento…</p>
+    <div class="gr__blocco" hidden><h2>Da approvare</h2><div class="gr__attesa"></div></div>
+    <div class="gr__blocco" hidden><h2>Pubblicate</h2><div class="gr__online"></div></div>
+  </section>
+</Base>
+
+<style>
+  .gr { padding-bottom: 4rem; }
+  .gr__stato { text-align: center; }
+  .gr__blocco { margin-bottom: 2.4rem; }
+  .gr h2 { font-size: 1.7rem; }
+  .gr :global(.g) { background: var(--bianco); border: 1px solid var(--linea); border-radius: var(--r); padding: 1.2rem; margin-bottom: 1rem; overflow-wrap: anywhere; }
+  .gr :global(.g__st) { color: #b8863b; font-size: 1.3rem; letter-spacing: 0.12em; line-height: 1; }
+  .gr :global(.g__testo) { margin: 0.7rem 0 0; white-space: pre-line; }
+  .gr :global(.g__chi) { margin: 0.6rem 0 1rem; font-size: 0.92rem; color: #7d6b73; }
+  .gr :global(.g__btn) { display: flex; gap: 0.7rem; }
+  .gr :global(.g__btn .btn) { flex: 1; padding-inline: 0.8rem; }
+  .gr [hidden] { display: none; }
+</style>
+
+<script>
+  import { elencoGestione, approva, elimina, type RecensioneGestita } from '../lib/recensioni';
+  const root = document.getElementById('gr')!;
+  const stato = root.querySelector<HTMLElement>('.gr__stato')!;
+  const attesa = root.querySelector<HTMLElement>('.gr__attesa')!;
+  const online = root.querySelector<HTMLElement>('.gr__online')!;
+  const el = (tag: string, cls = '', testo = '') => { const e = document.createElement(tag); e.className = cls; e.textContent = testo; return e; };
+  const dire = (t: string) => { stato.textContent = t; stato.hidden = !t; };
+  const chiave = () => location.hash.slice(1);
+
+  const scheda = (r: RecensioneGestita) => {
+    const c = el('article', 'g');
+    const s = el('p', 'g__st', '★'.repeat(r.stelle) + '☆'.repeat(5 - r.stelle)); s.style.margin = '0';
+    s.setAttribute('aria-label', `${r.stelle} su 5`); s.setAttribute('role', 'img');
+    c.append(s, el('p', 'g__testo', r.testo || '(senza testo)'),
+      el('p', 'g__chi', `${r.nome || 'Cliente (senza nome)'} · ${new Date(r.creata).toLocaleString('it-CH', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })}`));
+    const riga = el('div', 'g__btn');
+    const ok = el('button', r.approvata ? 'btn btn--ghost' : 'btn', r.approvata ? 'Nascondi' : 'Approva') as HTMLButtonElement;
+    const no = el('button', 'btn btn--ghost', 'Elimina') as HTMLButtonElement;
+    const fai = async (azione: () => Promise<unknown>) => {
+      ok.disabled = no.disabled = true;
+      try { await azione(); await carica(); } catch { dire('Operazione non riuscita. Riprova.'); ok.disabled = no.disabled = false; }
+    };
+    ok.addEventListener('click', () => fai(() => approva(chiave(), r.id, !r.approvata)));
+    no.addEventListener('click', () => { if (confirm('Eliminare definitivamente questa recensione?')) fai(() => elimina(chiave(), r.id)); });
+    riga.append(ok, no); c.append(riga);
+    return c;
+  };
+
+  const carica = async () => {
+    const vuoto = () => { attesa.replaceChildren(); online.replaceChildren(); attesa.parentElement!.hidden = online.parentElement!.hidden = true; };
+    if (!chiave()) { vuoto(); dire('Per entrare usa il tuo link riservato completo.'); return; }
+    try {
+      const tutte = await elencoGestione(chiave());
+      vuoto();
+      for (const r of tutte) (r.approvata ? online : attesa).append(scheda(r));
+      attesa.parentElement!.hidden = !attesa.childElementCount;
+      online.parentElement!.hidden = !online.childElementCount;
+      dire(attesa.childElementCount ? '' : 'Nessuna recensione da approvare.');
+    } catch (e) {
+      vuoto();
+      dire((e as Error).message === 'chiave' ? 'Link non valido o non più attivo.' : 'Non riesco a caricare le recensioni. Riprova tra poco.');
+    }
+  };
+  window.addEventListener('hashchange', carica);
+  carica();
+</script>
