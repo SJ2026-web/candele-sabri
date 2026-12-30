@@ -1,0 +1,7 @@
+---
+// Prezzo del prodotto nelle due valute: il CSS globale mostra solo quella scelta.
+import { type Prodotto, prezzoProdotto } from '../lib/site';
+interface Props { p: Prodotto }
+const { p } = Astro.props;
+---
+{p.prezzo === null ? prezzoProdotto(p) : <><span class="v-chf">{prezzoProdotto(p)}</span><span class="v-eur">{prezzoProdotto(p, 'eur')}</span></>}

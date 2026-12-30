@@ -12,6 +12,10 @@ const attivo = (href: string) => path === href || (href !== '/' && path.startsWi
 ---
 <header class="hd">
   <div class="hd__bar wrap">
+    <div class="hd__val" role="group" aria-label="Valuta dei prezzi">
+      <button type="button" data-v="chf" aria-pressed="true">CHF</button>
+      <button type="button" data-v="eur" aria-pressed="false" aria-label="Euro, per consegna in Italia">€ Italia</button>
+    </div>
     <a href="/" class="hd__logo" aria-label="Intrecci d’Essenze – Home">
       <img src="/images/logo/logo2-320.webp" width="320" height="273" alt="Intrecci d’Essenze – Creazioni in cera di soia" />
     </a>
@@ -36,6 +40,10 @@ const attivo = (href: string) => path === href || (href !== '/' && path.startsWi
   .hd { background: rgba(250, 246, 240, 0.94); backdrop-filter: saturate(140%) blur(8px); -webkit-backdrop-filter: saturate(140%) blur(8px); border-bottom: 1px solid var(--linea); position: sticky; top: 0; z-index: 50; }
   .hd__bar { display: flex; align-items: center; justify-content: center; padding-block: 0.55rem; position: relative; }
   .hd__logo img { width: 104px; height: auto; }
+  .hd__val { position: absolute; left: 0; top: 50%; transform: translateY(-50%); display: flex; border: 1px solid var(--cipria); border-radius: 99px; overflow: hidden; background: var(--bianco); }
+  .hd__val button { border: 0; background: none; font: inherit; font-size: 0.8rem; line-height: 1; color: var(--testo); padding: 0 0.8rem; height: 38px; white-space: nowrap; cursor: pointer; }
+  .hd__val button[aria-pressed='true'] { background: var(--malva); color: #fff; }
+  .hd__val button:focus-visible { outline: 2px solid var(--inchiostro); outline-offset: -3px; }
   .hd__toggle { position: absolute; right: 0; top: 50%; transform: translateY(-50%); background: none; border: 0; color: var(--inchiostro); padding: 0.6rem; cursor: pointer; display: none; }
   .hd__cart { position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: var(--inchiostro); padding: 0.6rem; display: block; text-decoration: none; }
   .hd__cart :global(svg) { width: 26px; height: 26px; display: block; }
@@ -48,6 +56,7 @@ const attivo = (href: string) => path === href || (href !== '/' && path.startsWi
 
   @media (max-width: 900px) {
     .hd__logo img { width: 86px; }
+    .hd__val button { font-size: 0.74rem; padding: 0 0.5rem; }
     .hd__toggle { display: block; }
     .hd__cart { right: 46px; }
     .hd__nav { display: none; border-top: 1px solid var(--linea); background: var(--avorio); }
@@ -61,12 +70,20 @@ const attivo = (href: string) => path === href || (href !== '/' && path.startsWi
 
 <script>
   import { conta } from '../lib/carrello';
+  import { valutaAttiva, scegliValuta, rileggiValuta, type Valuta } from '../lib/valuta';
   const badge = document.querySelector<HTMLElement>('.hd__badge');
   const aggiorna = () => { const n = conta(); if (badge) { badge.textContent = String(n); badge.hidden = n === 0; } };
   aggiorna();
   window.addEventListener('carrello', aggiorna);
   window.addEventListener('storage', aggiorna);
   window.addEventListener('pageshow', aggiorna);
+  const pulsanti = document.querySelectorAll<HTMLButtonElement>('.hd__val button');
+  const segna = () => pulsanti.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === valutaAttiva())));
+  pulsanti.forEach((b) => b.addEventListener('click', () => scegliValuta(b.dataset.v as Valuta)));
+  segna();
+  window.addEventListener('valuta', segna);
+  window.addEventListener('storage', rileggiValuta);
+  window.addEventListener('pageshow', rileggiValuta);
   const hd = document.querySelector('.hd');
   const btn = document.querySelector('.hd__toggle');
   btn?.addEventListener('click', () => {

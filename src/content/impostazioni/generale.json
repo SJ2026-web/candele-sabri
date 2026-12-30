@@ -28,5 +28,6 @@
   "messaggioContatto": "Buongiorno, vorrei avere informazioni sulle creazioni di Intrecci d’Essenze.",
   "notaPagamento": "Il pagamento non avviene sul sito: lo concordi direttamente con {creatrice} su WhatsApp.",
   "storiaVisibile": false,
-  "tempiOrdinazione": "2–3 giorni"
+  "tempiOrdinazione": "2–3 giorni",
+  "cambioEuro": 1.09
 }

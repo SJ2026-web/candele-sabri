@@ -3,8 +3,9 @@
 // con cera a scelta i due codici sono uniti da “~”: S-REG-007~S-WAX-005.1
 export interface VoceOrdine { c: string; q: number }
 
-export const linkOrdine = (pagina: string, voci: VoceOrdine[]) =>
-  `${pagina}?p=${voci.map((v) => `${v.c.replace(' + ', '~')}.${v.q}`).join('_')}`;
+// Con “&v=eur” il riepilogo mostra i prezzi in euro (ordine con consegna in Italia).
+export const linkOrdine = (pagina: string, voci: VoceOrdine[], valuta = 'chf') =>
+  `${pagina}?p=${voci.map((v) => `${v.c.replace(' + ', '~')}.${v.q}`).join('_')}${valuta === 'eur' ? '&v=eur' : ''}`;
 
 export const leggiOrdine = (p: string): { codici: string[]; q: number }[] =>
   p.split('_').slice(0, 100).flatMap((v) => {

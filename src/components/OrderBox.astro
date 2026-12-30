@@ -2,7 +2,8 @@
 // Riquadro d'ordine: quantità, prezzo totale e pulsante WhatsApp verso la creatrice del prodotto.
 // Senza JavaScript il pulsante funziona comunque (quantità 1).
 import Icon from './Icon.astro';
-import { type Prodotto, settings, ordinabile, linkWhatsApp, numeroWhatsApp, messaggioOrdine, modelloMessaggio, prezzoProdotto, nomeCreatrice, cereAScelta, prezzoConfezione, urlProdotto, formatPrezzo, etichettaStato } from '../lib/site';
+import Prezzo from './Prezzo.astro';
+import { type Prodotto, settings, ordinabile, linkWhatsApp, numeroWhatsApp, messaggioOrdine, modelloMessaggio, nomeCreatrice, cereAScelta, prezzoConfezione, urlProdotto, formatPrezzo, etichettaStato } from '../lib/site';
 interface Props { p: Prodotto }
 const { p } = Astro.props;
 const numero = numeroWhatsApp(p.creatrice);
@@ -38,6 +39,7 @@ const nota = ((settings as any).notaPagamento || '').replace('{creatrice}', nome
             data-img={c.foto[0]?.immagine || ''}
             data-alt={c.foto[0]?.alt || c.nome}
             data-url={urlProdotto(c)}
+            data-testo={[c.nome, c.peso && `${c.peso} g`].filter(Boolean).join(' · ')}
             data-info={[c.peso && `${c.peso} g`, etichettaStato(c)].filter(Boolean).join(' · ')}
           >{[c.nome, c.peso && `${c.peso} g`, formatPrezzo(prezzoConfezione(p, c))].filter(Boolean).join(' · ')}</option>
         ))}
@@ -57,10 +59,13 @@ const nota = ((settings as any).notaPagamento || '').replace('{creatrice}', nome
     </div>
   )}
   {p.disponibile && (
+    <>
     <div class="ob__row ob__row--total">
       <span class="ob__label">{p.prezzo === null ? 'Prezzo' : 'Totale'}</span>
-      <span class="ob__total" aria-live="polite">{prezzoProdotto(p)}</span>
+      <span class="ob__total" aria-live="polite"><Prezzo p={p} /></span>
     </div>
+    <p class="ob__sped">Spedizione esclusa, a carico del cliente.<span class="v-eur"> Prezzi in euro validi solo per consegna in Italia.</span></p>
+    </>
   )}
 
   {p.disponibile && p.prezzo !== null ? (
@@ -91,7 +96,8 @@ const nota = ((settings as any).notaPagamento || '').replace('{creatrice}', nome
 <style>
   .ob { max-width: 420px; margin: 0 auto; background: var(--bianco); border: 1px solid var(--linea); border-radius: var(--r); padding: 1.1rem 1.2rem 1.2rem; }
   .ob__row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.35rem 0; }
-  .ob__row--total { border-top: 1px solid var(--linea); margin-top: 0.5rem; padding-top: 0.8rem; margin-bottom: 0.9rem; }
+  .ob__row--total { border-top: 1px solid var(--linea); margin-top: 0.5rem; padding-top: 0.8rem; }
+  .ob__sped { font-size: 0.82rem; color: #8d7b83; margin: 0 0 0.9rem; text-align: right; }
   .ob__scelta { padding: 0.35rem 0 0.7rem; border-bottom: 1px solid var(--linea); margin-bottom: 0.5rem; text-align: left; }
   .ob__select { display: block; width: 100%; height: 48px; margin-top: 0.5rem; padding: 0 0.8rem; font: inherit; font-size: 1rem; color: var(--inchiostro); background: var(--bianco); border: 1px solid var(--cipria); border-radius: 10px; text-overflow: ellipsis; }
   .ob__cera { font-size: 0.85rem; color: #8d7b83; margin: 0.6rem 0 0; }
@@ -115,7 +121,7 @@ const nota = ((settings as any).notaPagamento || '').replace('{creatrice}', nome
 <script>
   import { aggiungi, SEP } from '../lib/carrello';
   import { linkOrdine, rigaFoto, rigaCondividi } from '../lib/ordine';
-  const fmt = (v: number) => 'CHF ' + v.toLocaleString('de-CH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  import { fmt, unitario, valutaAttiva, rigaConsegna } from '../lib/valuta';
   document.querySelectorAll<HTMLElement>('.ob').forEach((box) => {
     const input = box.querySelector<HTMLInputElement>('.ob__input');
     const total = box.querySelector<HTMLElement>('.ob__total');
@@ -131,7 +137,7 @@ const nota = ((settings as any).notaPagamento || '').replace('{creatrice}', nome
     const scelta = box.querySelector<HTMLSelectElement>('.ob__select');
     const err = box.querySelector<HTMLElement>('.ob__err');
     const info = box.querySelector<HTMLElement>('.ob__cera');
-    const base = { nome, codice, slug, totale: total?.textContent || '', href: btn?.href || '' };
+    const base = { nome, codice, slug, prezzo: p, href: btn?.href || '' };
     const manca = () => {
       if (!scelta || scelta.value) return false;
       if (err) err.hidden = false;
@@ -159,14 +165,15 @@ const nota = ((settings as any).notaPagamento || '').replace('{creatrice}', nome
       let q = Math.round(Number(input.value) || 1);
       q = Math.min(massimo, Math.max(1, q));
       input.value = String(q);
-      if (scelta && !scelta.value) { if (total) total.textContent = base.totale; if (btn) btn.href = base.href; return; }
-      const tot = p === null ? 'da comunicare' : q > 1 ? `${fmt(p * q)} (${q} × ${fmt(p)})` : fmt(p);
-      if (total) total.innerHTML = p === null ? 'Su richiesta' : q > 1 ? `${fmt(p * q)}<small>${q} × ${fmt(p)}</small>` : fmt(p);
+      if (scelta && !scelta.value) { if (total && base.prezzo !== null) total.textContent = `da ${fmt(unitario(base.prezzo))}`; if (btn) btn.href = base.href; return; }
+      const u = p === null ? null : unitario(p); // prezzo di un pezzo nella valuta scelta
+      const tot = (u === null ? 'da comunicare' : q > 1 ? `${fmt(u * q)} (${q} × ${fmt(u)})` : fmt(u)) + rigaConsegna(valutaAttiva());
+      if (total) total.innerHTML = u === null ? 'Su richiesta' : q > 1 ? `${fmt(u * q)}<small>${q} × ${fmt(u)}</small>` : fmt(u);
       if (btn && numero) {
         const msg = (condividi ? rigaCondividi(condividi, [{ c: codice, q }]) : '')
           + modello.split('{nome}').join(nome).split('{codice}').join(codice).split('{quantita}').join(String(q)).split('{totale}').join(tot)
           // con la cera scelta il link mostra insieme confezione e cera
-          + (foto ? rigaFoto(scelta ? linkOrdine(ordine, [{ c: codice, q }]) : foto) : '');
+          + (foto ? rigaFoto(scelta ? linkOrdine(ordine, [{ c: codice, q }], valutaAttiva()) : foto) : '');
         btn.href = `https://wa.me/${numero}?text=${encodeURIComponent(msg)}`;
       }
     };
@@ -185,6 +192,13 @@ const nota = ((settings as any).notaPagamento || '').replace('{creatrice}', nome
     scelta?.addEventListener('change', applica);
     input.addEventListener('input', () => { if (input.value !== '') update(); });
     input.addEventListener('change', update);
-    update();
+    const cambiaValuta = () => {
+      scelta?.querySelectorAll('option').forEach((o) => {
+        if (o.value) o.textContent = `${o.dataset.testo} · ${fmt(unitario(Number(o.dataset.prezzo)))}`;
+      });
+      update();
+    };
+    window.addEventListener('valuta', cambiaValuta);
+    cambiaValuta();
   });
 </script>

@@ -1,7 +1,7 @@
 ---
 title: Spedizioni e condizioni
-seoDescription: Come ordinare le creazioni di Intrecci d’Essenze, pagamento in CHF e informazioni sulla consegna.
-updated: 2026-11-22
+seoDescription: Come ordinare le creazioni di Intrecci d’Essenze, prezzi, pagamento e informazioni sulla consegna.
+updated: 2026-12-30
 ---
 
 ## Come ordinare
@@ -12,8 +12,14 @@ updated: 2026-11-22
 
 ## Pagamento
 
-I prezzi sono indicati in franchi svizzeri (CHF). Il sito non riceve pagamenti: dopo la conferma dell’ordine ricevi su WhatsApp le istruzioni per pagare.
+I prezzi sono in franchi svizzeri (CHF) e si pagano in franchi.
+
+Per le consegne in Italia valgono i prezzi in euro: si vedono scegliendo **€ Italia** in alto nel sito. I prezzi in euro sono validi solo per consegna in Italia; per ogni altra consegna l’ordine viene confermato in franchi.
+
+Il sito non riceve pagamenti: dopo la conferma dell’ordine ricevi su WhatsApp le istruzioni per pagare.
 
 ## Spedizione e consegna
 
-Le condizioni di spedizione (costi, tempi e modalità di consegna) sono in fase di definizione e verranno pubblicate qui. Fino ad allora ti comunichiamo tutti i dettagli su WhatsApp prima di confermare l’ordine.
+I prezzi non comprendono la spedizione. Se desideri ricevere l’ordine a casa, le spese di spedizione sono a carico del cliente.
+
+Costi, tempi e modalità di consegna si concordano su WhatsApp prima di confermare l’ordine.

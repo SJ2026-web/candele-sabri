@@ -154,6 +154,7 @@ export const GET: APIRoute = () => {
               f('storiaVisibile', { label: 'Mostra la pagina “La nostra storia”', widget: 'boolean', default: false }),
               f('messaggioOrdinazione', TX('Messaggio WhatsApp – su ordinazione', { hint: 'Usa {nome}, {codice}, {quantita} e {totale}' })),
               f('tempiOrdinazione', S('Tempi per i prodotti su ordinazione', { hint: 'Es. 2–3 giorni' })),
+              f('cambioEuro', { label: 'Cambio per i prezzi in euro (Italia)', widget: 'number', value_type: 'float', step: 0.01, min: 0.5, max: 2, hint: '1 CHF = quanti euro. I prezzi si arrotondano ai 10 centesimi superiori.' }),
               f('messaggioNonDisponibile', TX('Messaggio WhatsApp – prodotto non disponibile', { hint: 'Usa {nome} e {codice}' })),
               f('messaggioContatto', TX('Messaggio WhatsApp – contatto generico')),
             ],

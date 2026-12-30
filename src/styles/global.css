@@ -135,3 +135,7 @@ p { margin: 0 0 1em; }
 .skip { position: absolute; left: -999px; top: 0.5rem; background: var(--bianco); padding: 0.5rem 1rem; border-radius: 8px; z-index: 100; }
 .skip:focus { left: 0.5rem; }
 :focus-visible { outline: 2px solid var(--rosa); outline-offset: 3px; }
+
+/* Prezzi: si vede solo la valuta scelta (vedi lib/valuta.ts) */
+html:not([data-valuta='eur']) .v-eur, html[data-valuta='eur'] .v-chf { display: none; }
+.avviso-eur { margin: 0; padding: 0.45rem 1rem; text-align: center; font-size: 0.85rem; color: var(--inchiostro); background: #f3e6e4; }

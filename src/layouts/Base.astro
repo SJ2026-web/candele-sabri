@@ -28,10 +28,11 @@ const org = {
 const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
 ---
 <!doctype html>
-<html lang="it-CH">
+<html lang="it-CH" data-valuta="chf" data-cambio={settings.cambioEuro}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script is:inline>try { if (localStorage.getItem('ie-valuta') === 'eur') document.documentElement.dataset.valuta = 'eur'; } catch (e) {}</script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -54,6 +55,7 @@ const ld = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])]
   <body>
     <a class="skip" href="#contenuto">Vai al contenuto</a>
     <Header />
+    <p class="avviso-eur v-eur">Prezzi in euro validi solo per consegna in Italia</p>
     <main id="contenuto">
       <slot />
     </main>

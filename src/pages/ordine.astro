@@ -21,7 +21,7 @@ const catalogo = Object.fromEntries(
   <section class="wrap ord" id="ord" data-catalogo={JSON.stringify(catalogo)}>
     <div class="ord__list"></div>
     <p class="ord__tot" hidden><span>Totale</span><span></span></p>
-    <p class="ord__note" hidden>Prezzi attuali del sito. Questa pagina mostra solo le creazioni scelte: l’ordine si conferma su WhatsApp.</p>
+    <p class="ord__note" hidden><span class="ord__it" hidden>Prezzi in euro validi solo per consegna in Italia. </span>Prezzi attuali del sito, spedizione esclusa. Questa pagina mostra solo le creazioni scelte: l’ordine si conferma su WhatsApp.</p>
     <div class="ord__empty" hidden>
       <p>Nessuna creazione da mostrare.</p>
       <a class="btn" href="/creazioni/">Scopri le creazioni</a>
@@ -48,22 +48,26 @@ const catalogo = Object.fromEntries(
 </style>
 
 <script>
-  import { fmt } from '../lib/carrello';
+  import { fmt, unitario, type Valuta } from '../lib/valuta';
   import { leggiOrdine } from '../lib/ordine';
   type Voce = { nome: string; prezzo: number | null; sup: number | null; img: string; url: string };
   const root = document.getElementById('ord')!;
   const catalogo = new Map<string, Voce>(Object.entries(JSON.parse(root.dataset.catalogo || '{}')));
   const el = (tag: string, cls = '', testo = '') => { const e = document.createElement(tag); e.className = cls; e.textContent = testo; return e; };
   const lista = root.querySelector<HTMLElement>('.ord__list')!;
+  // la valuta è quella dell’ordine (nel link), non quella scelta da chi apre la pagina
+  const parametri = new URLSearchParams(location.search);
+  const valuta: Valuta = parametri.get('v') === 'eur' ? 'eur' : 'chf';
   let totale = 0, completo = true, n = 0;
 
-  for (const { codici, q } of leggiOrdine(new URLSearchParams(location.search).get('p') || '')) {
+  for (const { codici, q } of leggiOrdine(parametri.get('p') || '')) {
     const voci = codici.map((c) => catalogo.get(c)).filter((v): v is Voce => !!v);
     if (!voci.length) { completo = false; continue; }
     n++;
     // confezione + cera: prezzo della cera più il supplemento della confezione
     const [a, b] = voci;
-    const cad = voci.length < codici.length ? null : b ? (b.prezzo === null ? null : b.prezzo + (a.sup || 0)) : a.prezzo;
+    const chf = voci.length < codici.length ? null : b ? (b.prezzo === null ? null : b.prezzo + (a.sup || 0)) : a.prezzo;
+    const cad = chf === null ? null : unitario(chf, valuta);
     if (cad === null) completo = false; else totale += cad * q;
 
     const box = el('article', 'o');
@@ -75,14 +79,15 @@ const catalogo = Object.fromEntries(
       if (v.url) { const l = document.createElement('a'); l.href = v.url; l.append(img); foto.append(l); } else foto.append(img);
     });
     const riga = el('div', 'o__riga');
-    riga.append(el('span', 'o__nome', voci.map((v) => v.nome).join(': ')), el('span', 'o__prezzo', cad === null ? '' : fmt(cad * q)));
+    riga.append(el('span', 'o__nome', voci.map((v) => v.nome).join(': ')), el('span', 'o__prezzo', cad === null ? '' : fmt(cad * q, valuta)));
     box.append(foto, riga, el('span', 'o__meta', `Quantità: ${q} · Cod. ${codici.join(' + ')}`));
     lista.append(box);
   }
 
   root.querySelector<HTMLElement>('.ord__empty')!.hidden = n > 0;
   root.querySelector<HTMLElement>('.ord__note')!.hidden = n === 0;
+  root.querySelector<HTMLElement>('.ord__it')!.hidden = valuta !== 'eur';
   const tot = root.querySelector<HTMLElement>('.ord__tot')!;
   tot.hidden = n === 0 || !completo;
-  tot.lastElementChild!.textContent = fmt(totale);
+  tot.lastElementChild!.textContent = fmt(totale, valuta);
 </script>

@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
-import { type Prodotto, urlProdotto, prezzoProdotto, nomeCreatrice, categoriaById, etichettaStato } from '../lib/site';
+import Prezzo from './Prezzo.astro';
+import { type Prodotto, urlProdotto, nomeCreatrice, categoriaById, etichettaStato } from '../lib/site';
 interface Props { p: Prodotto }
 const { p } = Astro.props;
 const foto = p.foto[0];
@@ -19,7 +20,7 @@ const cat = categoriaById(p.categoria)!;
     <h3>{p.nome}</h3>
     {p.profumazione && p.profumazione !== p.nome && <p class="card__scent">{p.profumazione}</p>}
     <div class="card__meta">
-      <span class="card__price">{prezzoProdotto(p)}</span>
+      <span class="card__price"><Prezzo p={p} /></span>
       <span class:list={['card__av', (p.stato === 'esaurito' || p.stato === 'abreve') && 'is-off', p.stato === 'ordinazione' && 'is-order']}>{etichettaStato(p)}</span>
     </div>
     <p class="card__by">di {nomeCreatrice(p.creatrice)}</p>

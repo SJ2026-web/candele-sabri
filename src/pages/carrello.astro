@@ -71,7 +71,8 @@ const nota = (settings as any).notaPagamento || '';
   .cart :global(.qty button) { width: 38px; height: 38px; border: 0; background: transparent; color: var(--malva); font-size: 1.2rem; cursor: pointer; }
   .cart :global(.qty span) { min-width: 2rem; text-align: center; }
   .cart :global(.it__rm) { background: none; border: 0; font: inherit; color: #8d7b83; font-size: 0.85rem; text-decoration: underline; cursor: pointer; padding: 0.4rem 0; }
-  .cart :global(.grp__tot) { display: flex; justify-content: space-between; align-items: baseline; padding: 0.9rem 0 1rem; }
+  .cart :global(.grp__tot) { display: flex; justify-content: space-between; align-items: baseline; padding: 0.9rem 0 0.4rem; }
+  .cart :global(.grp__sped) { font-size: 0.85rem; color: #8d7b83; margin: 0 0 1rem; }
   .cart :global(.grp__tot span:first-child) { font-size: 0.74rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--rosa); }
   .cart :global(.grp__tot span:last-child) { font-family: var(--serif); font-size: 1.4rem; }
   .cart :global(.grp .btn) { width: 100%; min-height: 54px; }
@@ -82,8 +83,9 @@ const nota = (settings as any).notaPagamento || '';
 </style>
 
 <script>
-  import { leggi, salva, fmt, scorta, inCarrello, SEP } from '../lib/carrello';
+  import { leggi, salva, scorta, inCarrello, SEP } from '../lib/carrello';
   import { linkOrdine, rigaCondividi } from '../lib/ordine';
+  import { fmt, unitario, valutaAttiva, rigaConsegna } from '../lib/valuta';
   type Voce = { nome: string; codice: string; prezzo: number; img: string; url: string; cr: string; max: number; ord: boolean };
   const root = document.getElementById('cart')!;
   const catalogo: Record<string, Voce> = JSON.parse(root.dataset.catalogo || '{}');
@@ -113,29 +115,29 @@ const nota = (settings as any).notaPagamento || '';
       const c = creatrici[cr] || { nome: cr, numero: '' };
       let sub = 0;
       const items = perCr[cr].map((r) => {
-        const v = catalogo[r.s]; const t = v.prezzo * r.q; sub += t;
+        const v = catalogo[r.s]; const u = unitario(v.prezzo); const t = u * r.q; sub += t;
         return `<div class="it" data-s="${esc(r.s)}">
           <img src="${esc(v.img)}" alt="" width="76" height="76" loading="lazy">
-          <div><a class="it__name" href="${esc(v.url)}">${esc(v.nome)}</a><span class="it__meta">Cod. ${esc(v.codice)} · ${fmt(v.prezzo)} cad.${v.ord ? ' · su ordinazione' : ''}</span></div>
+          <div><a class="it__name" href="${esc(v.url)}">${esc(v.nome)}</a><span class="it__meta">Cod. ${esc(v.codice)} · ${fmt(u)} cad.${v.ord ? ' · su ordinazione' : ''}</span></div>
           <div class="it__price">${fmt(t)}</div>
           <div class="it__ctrl"><div class="qty"><button type="button" data-d="-1" aria-label="Diminuisci">−</button><span>${r.q}</span><button type="button" data-d="1" aria-label="Aumenta" ${usati[scorta(r.s)] >= v.max ? 'disabled' : ''}>+</button></div>
           <button type="button" class="it__rm">Rimuovi</button></div>
         </div>`;
       }).join('');
       totale += sub;
-      const righeMsg = perCr[cr].map((r) => { const v = catalogo[r.s]; return `• ${v.nome} (cod. ${v.codice}) × ${r.q} = ${fmt(v.prezzo * r.q)}${v.ord ? ' – su ordinazione' : ''}`; });
+      const righeMsg = perCr[cr].map((r) => { const v = catalogo[r.s]; return `• ${v.nome} (cod. ${v.codice}) × ${r.q} = ${fmt(unitario(v.prezzo) * r.q)}${v.ord ? ' – su ordinazione' : ''}`; });
       // Link alle foto: una sola creazione → la sua scheda (WhatsApp ne mostra la foto); più creazioni → riepilogo.
       const sola = perCr[cr].length === 1 && !perCr[cr][0].s.includes(SEP);
       const foto = sola
         ? new URL(catalogo[perCr[cr][0].s].url, sito).href
-        : linkOrdine(new URL('/ordine/', sito).href, perCr[cr].map((r) => ({ c: catalogo[r.s].codice, q: r.q })));
-      const msg = `${rigaCondividi(new URL('/ho-comprato/', sito).href, perCr[cr].map((r) => ({ c: catalogo[r.s].codice, q: r.q })))}Buongiorno, vorrei ordinare questi prodotti:\n${righeMsg.join('\n')}\n\nTotale: ${fmt(sub)}\n${sola ? 'Foto' : 'Foto dell’ordine'}: ${foto}\n\nSono disponibili? Grazie!`;
+        : linkOrdine(new URL('/ordine/', sito).href, perCr[cr].map((r) => ({ c: catalogo[r.s].codice, q: r.q })), valutaAttiva());
+      const msg = `${rigaCondividi(new URL('/ho-comprato/', sito).href, perCr[cr].map((r) => ({ c: catalogo[r.s].codice, q: r.q })))}Buongiorno, vorrei ordinare questi prodotti:\n${righeMsg.join('\n')}\n\nTotale: ${fmt(sub)}${rigaConsegna(valutaAttiva())}\n${sola ? 'Foto' : 'Foto dell’ordine'}: ${foto}\n\nSono disponibili? Grazie!`;
       const btn = c.numero
         ? `<a class="btn btn--wa" href="https://wa.me/${c.numero}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${waIcon}Invia richiesta</a>
            <p class="grp__hint">${esc(notaBase.replace('{creatrice}', c.nome))}</p>`
         : `<span class="btn" aria-disabled="true">${waIcon}Invia richiesta</span><p class="grp__hint">Attiva a breve.</p>`;
       return `<div class="grp">${ids.length > 1 ? `<p class="grp__title">Creazioni di ${esc(c.nome)}</p>` : ''}${items}
-        <div class="grp__tot"><span>${ids.length > 1 ? 'Subtotale' : 'Totale'}</span><span>${fmt(sub)}</span></div>${btn}</div>`;
+        <div class="grp__tot"><span>${ids.length > 1 ? 'Subtotale' : 'Totale'}</span><span>${fmt(sub)}</span></div><p class="grp__sped">Spedizione esclusa, a carico del cliente: costi da concordare su WhatsApp.${valutaAttiva() === 'eur' ? ' Prezzi in euro validi solo per consegna in Italia.' : ''}</p>${btn}</div>`;
     }).join('');
     sum.hidden = ids.length < 2;
     root.querySelector<HTMLElement>('.cart__sumval')!.textContent = fmt(totale);
@@ -152,5 +154,6 @@ const nota = (settings as any).notaPagamento || '';
     else return;
     salva(righe); render();
   });
+  window.addEventListener('valuta', render);
   salva(render().map(({ s, q }) => ({ s, q })));
 </script>

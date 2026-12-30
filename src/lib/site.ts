@@ -3,6 +3,7 @@
 import generale from '../content/impostazioni/generale.json';
 import categorieTesti from '../content/impostazioni/categorie.json';
 import { rigaFoto, rigaCondividi } from './ordine';
+import { formatta, inEuro, rigaConsegna, type Valuta } from './valuta';
 
 export const settings = generale;
 
@@ -136,11 +137,12 @@ export const prodottiDi = (cat: CategoriaId) => prodotti.filter((p) => p.categor
 
 export const urlProdotto = (p: Prodotto) => `/${categoriaById(p.categoria)!.slug}/${p.slug}/`;
 
-export const formatPrezzo = (v: number | null) =>
-  v === null ? 'Prezzo su richiesta' : `CHF ${v.toLocaleString('de-CH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+/** Prezzo di un pezzo (in CHF nei dati), mostrato nella valuta indicata. */
+export const formatPrezzo = (v: number | null, valuta: Valuta = 'chf') =>
+  v === null ? 'Prezzo su richiesta' : formatta(valuta === 'eur' ? inEuro(v, settings.cambioEuro) : v, valuta);
 
 /** Come formatPrezzo, con “da” quando il prezzo dipende dalla cera scelta. */
-export const prezzoProdotto = (p: Prodotto) => (p.supplemento !== null && p.prezzo !== null ? 'da ' : '') + formatPrezzo(p.prezzo);
+export const prezzoProdotto = (p: Prodotto, valuta: Valuta = 'chf') => (p.supplemento !== null && p.prezzo !== null ? 'da ' : '') + formatPrezzo(p.prezzo, valuta);
 
 export const nomeCreatrice = (id: CreatriceId) => settings.creatrici[id]?.nome || id;
 
@@ -190,7 +192,7 @@ export const messaggioOrdine = (p: Prodotto, quantita = 1) => {
     .replaceAll('{nome}', p.supplemento !== null ? `${p.nome} (cera da scegliere)` : p.nome)
     .replaceAll('{codice}', p.codice || '—')
     .replaceAll('{quantita}', String(quantita))
-    .replaceAll('{totale}', p.supplemento !== null ? 'in base alla cera scelta' : formatTotale(p.prezzo, quantita))
+    .replaceAll('{totale}', p.supplemento !== null ? 'in base alla cera scelta' : formatTotale(p.prezzo, quantita) + rigaConsegna('chf'))
     + (ordinabile(p) ? rigaFoto(new URL(urlProdotto(p), import.meta.env.SITE).href) : '');
 };
 

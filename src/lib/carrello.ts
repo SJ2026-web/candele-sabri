@@ -32,5 +32,3 @@ export const aggiungi = (s: string, q: number, max: number): number => {
 };
 
 export const conta = () => leggi().reduce((n, r) => n + r.q, 0);
-
-export const fmt = (v: number) => 'CHF ' + v.toLocaleString('de-CH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });

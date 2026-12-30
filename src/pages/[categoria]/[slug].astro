@@ -3,8 +3,9 @@ import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Icon from '../../components/Icon.astro';
 import ProductCard from '../../components/ProductCard.astro';
+import Prezzo from '../../components/Prezzo.astro';
 import OrderBox from '../../components/OrderBox.astro';
-import { prodotti, categoriaById, prezzoProdotto, cereAScelta, prezzoConfezione, nomeCreatrice, urlProdotto, settings, etichettaStato, type Prodotto } from '../../lib/site';
+import { prodotti, categoriaById, cereAScelta, prezzoConfezione, nomeCreatrice, urlProdotto, settings, etichettaStato, type Prodotto } from '../../lib/site';
 
 export function getStaticPaths() {
   return prodotti.map((p) => ({ params: { categoria: categoriaById(p.categoria)!.slug, slug: p.slug }, props: { p } }));
@@ -67,7 +68,7 @@ const ld: Record<string, unknown> = {
     <div class="pd__info">
       <p class="eyebrow">{cat.singolare}{p.bozza && <span class="pd__draft">Bozza – non pubblicato</span>}</p>
       <h1>{p.nome}</h1>
-      <p class="pd__price">{prezzoProdotto(p)}</p>
+      <p class="pd__price"><Prezzo p={p} /></p>
       <p class:list={['pd__av', (p.stato === 'esaurito' || p.stato === 'abreve') && 'is-off', p.stato === 'ordinazione' && 'is-order']}>{etichettaStato(p, true)}</p>
 
       {p.descrizione && <div class="pd__desc">{p.descrizione.split(/\n{2,}/).map((t) => <p>{t}</p>)}</div>}
@@ -76,7 +77,7 @@ const ld: Record<string, unknown> = {
         {p.profumazione && <><dt>Profumazione</dt><dd>{p.profumazione}</dd></>}
         {p.note && <><dt>Note olfattive</dt><dd>{p.note}</dd></>}
         {p.peso && <><dt>Peso netto</dt><dd>{p.peso} g</dd></>}
-        <dt>Prezzo</dt><dd>{prezzoProdotto(p)}</dd>
+        <dt>Prezzo</dt><dd><Prezzo p={p} /></dd>
         {p.codice && <><dt>Codice</dt><dd>{p.codice}</dd></>}
         <dt>Creatrice</dt><dd>{nomeCreatrice(p.creatrice)}</dd>
         <dt>Disponibilità</dt><dd>{etichettaStato(p, true)}</dd>

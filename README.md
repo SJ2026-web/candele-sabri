@@ -40,6 +40,7 @@ Home · Tutte le creazioni · Candele · Tart per armadi · Cere da sciogliere �
 ## Regole sui contenuti
 
 - Nessun dato inventato: prezzi, pesi, note olfattive e numeri si inseriscono solo quando sono confermati.
+- I prezzi si inseriscono in CHF. Quelli in euro (solo consegna in Italia, selettore “€ Italia”) si calcolano con `cambioEuro` in `impostazioni/generale.json`, arrotondati ai 10 centesimi superiori.
 - Prezzo vuoto → il sito mostra “Prezzo su richiesta”.
 - Numero WhatsApp vuoto → il pulsante appare grigio e non attivo.
 - Le avvertenze di sicurezza hanno un campo separato dalla descrizione e vanno inserite solo se verificate.
