@@ -31,6 +31,14 @@ Poi **Settings → Environment Variables**: `SITE_URL` = `https://www.intreccide
    - `CMS_ALLOWED_USERS` = `SJ2026-web,intrecci2`
 3. Rifare il deploy.
 
+## 4. Recensioni di Google
+
+1. Google Cloud → nuovo progetto (con fatturazione attiva) → attiva **Places API (New)** → crea una chiave API limitata a questa API e imposta una quota giornaliera.
+2. Trova il Place ID del profilo di Intrecci d’Essenze.
+3. Vercel → Settings → Environment Variables: `GOOGLE_MAPS_API_KEY`, `GOOGLE_PLACE_ID`, poi rifare il deploy.
+
+Google fornisce al massimo 5 recensioni e non permette di salvarle. Finché le variabili mancano, il riquadro Google non compare.
+
 ## Da completare (campi già pronti nel pannello)
 
 | Cosa | Dove nel pannello | Finché manca |

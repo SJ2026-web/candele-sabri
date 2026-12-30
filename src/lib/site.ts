@@ -2,7 +2,7 @@
 // Tutti i contenuti vivono in src/content e si modificano dal pannello /admin.
 import generale from '../content/impostazioni/generale.json';
 import categorieTesti from '../content/impostazioni/categorie.json';
-import { rigaFoto } from './ordine';
+import { rigaFoto, rigaCondividi } from './ordine';
 
 export const settings = generale;
 
@@ -189,7 +189,8 @@ export const messaggioOrdine = (p: Prodotto, quantita = 1) => {
     .replaceAll('{codice}', p.codice || '—')
     .replaceAll('{quantita}', String(quantita))
     .replaceAll('{totale}', p.supplemento !== null ? 'in base alla cera scelta' : formatTotale(p.prezzo, quantita))
-    + (ordinabile(p) ? rigaFoto(new URL(urlProdotto(p), import.meta.env.SITE).href) : '');
+    + (ordinabile(p) ? rigaFoto(new URL(urlProdotto(p), import.meta.env.SITE).href) : '')
+    + (ordinabile(p) && p.codice && p.supplemento === null ? rigaCondividi(new URL('/ho-comprato/', import.meta.env.SITE).href, [{ c: p.codice, q: quantita }]) : '');
 };
 
 export const instagramUrl = settings.instagram ? `https://www.instagram.com/${settings.instagram.replace(/^@/, '')}/` : '';

@@ -4,6 +4,7 @@ import Icon from '../components/Icon.astro';
 import CategoryCards from '../components/CategoryCards.astro';
 import ProductGrid from '../components/ProductGrid.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
+import Recensioni from '../components/Recensioni.astro';
 import home from '../content/pagine/home.json';
 import { prodotti, settings, instagramUrl, storiaVisibile, creatriciAttive } from '../lib/site';
 
@@ -87,6 +88,8 @@ const ld = { '@context': 'https://schema.org', '@type': 'WebSite', name: setting
       </div>
     </div>
   </section>
+
+  <Recensioni />
 </Base>
 
 <style>

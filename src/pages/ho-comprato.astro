@@ -1,0 +1,64 @@
+---
+// “Guarda cosa ho comprato”: pagina che il cliente condivide con gli amici. Il link è nel messaggio WhatsApp dell'ordine.
+// Generata al momento, così l'anteprima su WhatsApp mostra la foto della creazione. Senza prezzi: può essere un regalo.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { tutti, prodotti, urlProdotto } from '../lib/site';
+import { leggiOrdine } from '../lib/ordine';
+export const prerender = false;
+
+const p = Astro.url.searchParams.get('p') || '';
+const visibili = new Set(prodotti.map((x) => x.slug));
+const perCodice = new Map(tutti.filter((x) => x.pubblicato && x.codice).map((x) => [x.codice, x]));
+const voci = leggiOrdine(p).map((v) => v.codici.map((c) => perCodice.get(c)!).filter(Boolean)).filter((v) => v.length);
+const nomi = voci.map((v) => v.map((x) => x.nome).join(': '));
+const prima = voci[0]?.find((x) => x.foto[0])?.foto[0].immagine;
+const url = new URL('/ho-comprato/', Astro.site);
+if (voci.length) url.searchParams.set('p', p);
+const testo = 'Guarda cosa ho comprato su questo sito!';
+---
+<Base title="Guarda cosa ho comprato! – Intrecci d’Essenze" description={nomi.length ? nomi.slice(0, 3).join(', ') + (nomi.length > 3 ? ' e altro' : '') : 'Creazioni in cera di soia, fatte a mano.'} image={prima} ogUrl={url.href} noindex>
+  <PageHead eyebrow="Intrecci d’Essenze" title="Guarda cosa ho comprato!" intro="Creazioni in cera di soia, fatte a mano." />
+  <section class="wrap hc">
+    <div class="hc__lista">
+      {voci.map((v, i) => (
+        <article class="hc__o">
+          <div class="hc__foto">
+            {v.filter((x) => x.foto[0]).map((x) => {
+              const img = <img src={x.foto[0].immagine} alt={x.foto[0].alt || x.nome} width="600" height="600" />;
+              return visibili.has(x.slug) ? <a href={urlProdotto(x)}>{img}</a> : img;
+            })}
+          </div>
+          <h2>{nomi[i]}</h2>
+        </article>
+      ))}
+    </div>
+    <div class="hc__cta">
+      {voci.length > 0 && (
+        <a class="btn btn--wa" id="condividi" data-url={url.href} data-testo={testo} href={`https://wa.me/?text=${encodeURIComponent(`${testo}\n${url.href}`)}`} target="_blank" rel="noopener"><Icon name="whatsapp" /><span>Condividi con gli amici</span></a>
+      )}
+      <a class="btn btn--ghost" href="/creazioni/">Scopri tutte le creazioni</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hc { padding-bottom: 4rem; }
+  .hc__lista { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.3rem; }
+  .hc__o { width: min(100%, 340px); background: var(--bianco); border: 1px solid var(--linea); border-radius: var(--r); padding: 1rem; text-align: center; }
+  .hc__foto { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.6rem; }
+  .hc__foto img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
+  .hc__o h2 { font-size: 1.4rem; margin: 0.9rem 0 0.2rem; }
+  .hc__cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin-top: 2rem; }
+</style>
+
+<script>
+  // Sul telefono apre il menu di condivisione (WhatsApp, Instagram, …); altrove resta il link a WhatsApp.
+  const a = document.getElementById('condividi') as HTMLAnchorElement | null;
+  a?.addEventListener('click', (e) => {
+    if (!navigator.share) return;
+    e.preventDefault();
+    navigator.share({ text: a.dataset.testo, url: a.dataset.url }).catch(() => {});
+  });
+</script>

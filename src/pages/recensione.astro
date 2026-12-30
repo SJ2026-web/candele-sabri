@@ -1,0 +1,78 @@
+---
+// Modulo per lasciare una recensione. È anche il link da condividere con i clienti: /recensione/
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+const voti = [5, 4, 3, 2, 1];
+---
+<Base title="Lascia una recensione – Intrecci d’Essenze" description="Hai provato una nostra creazione? Raccontaci com’è andata, bastano pochi secondi.">
+  <PageHead eyebrow="La tua opinione" title="Lascia una recensione" intro="Hai provato una nostra creazione? Raccontaci com’è andata." />
+  <section class="narrow rf">
+    <form id="rf" novalidate>
+      <fieldset>
+        <legend>Quante stelle dai?</legend>
+        <div class="rf__stelle">
+          {voti.map((v) => (
+            <Fragment><input type="radio" name="stelle" id={`s${v}`} value={v} class="sr-only" /><label for={`s${v}`}><span aria-hidden="true">★</span><span class="sr-only">{v === 1 ? '1 stella' : `${v} stelle`}</span></label></Fragment>
+          ))}
+        </div>
+      </fieldset>
+      <label class="rf__l" for="rf-nome">Nome e cognome <small>(facoltativo)</small></label>
+      <input class="rf__c" id="rf-nome" name="nome" maxlength="80" autocomplete="name" aria-describedby="rf-info" />
+      <label class="rf__l" for="rf-testo">La tua recensione <small>(facoltativa)</small></label>
+      <textarea class="rf__c" id="rf-testo" name="testo" rows="5" maxlength="600"></textarea>
+      <div class="rf__x" aria-hidden="true"><label>Non compilare <input name="sito" tabindex="-1" autocomplete="off" /></label></div>
+      <p class="rf__info" id="rf-info">Nome, stelle e testo saranno pubblici sul sito dopo un nostro controllo. Senza nome comparirà “Cliente”. <a href="/privacy-e-note-legali/">Privacy</a></p>
+      <p class="rf__err" role="alert" hidden></p>
+      <button class="btn" type="submit">Invia la recensione</button>
+      <noscript><p>Per inviare la recensione serve JavaScript attivo.</p></noscript>
+    </form>
+    <div class="rf__ok" tabindex="-1" hidden>
+      <h2>Grazie!</h2>
+      <p>La tua recensione è arrivata. Comparirà sul sito dopo un breve controllo.</p>
+      <a class="btn btn--ghost" href="/creazioni/">Torna alle creazioni</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .rf { max-width: 560px; padding-bottom: 4rem; }
+  .rf form { background: var(--bianco); border: 1px solid var(--linea); border-radius: var(--r); padding: 1.6rem 1.4rem; }
+  .rf fieldset { border: 0; padding: 0; margin: 0 0 1rem; text-align: center; }
+  .rf legend { width: 100%; font-family: var(--serif); font-size: 1.4rem; color: var(--inchiostro); }
+  /* Ordine invertito (5→1) per colorare con il solo CSS anche le stelle precedenti. */
+  .rf__stelle { display: inline-flex; flex-direction: row-reverse; }
+  .rf__stelle label { font-size: 2.7rem; line-height: 1; padding: 0.3rem 0.22rem; color: #dccfc9; cursor: pointer; }
+  .rf__stelle input:checked ~ label { color: #b8863b; }
+  @media (hover: hover) { .rf__stelle:hover label { color: #dccfc9; } .rf__stelle label:hover, .rf__stelle label:hover ~ label { color: #b8863b !important; } }
+  .rf__stelle input:focus-visible + label { outline: 2px solid var(--rosa); border-radius: 8px; }
+  .rf__l { display: block; margin: 1rem 0 0.35rem; color: var(--inchiostro); }
+  .rf__l small { color: #7d6b73; }
+  .rf__c { display: block; width: 100%; padding: 0.75rem 0.9rem; font: inherit; color: var(--inchiostro); background: #fff; border: 1px solid var(--cipria); border-radius: 10px; resize: vertical; }
+  .rf__x { position: absolute; left: -9999px; }
+  .rf__info { font-size: 0.88rem; color: #7d6b73; margin: 1rem 0; }
+  .rf__err { color: #a33a3a; }
+  .rf .btn[type='submit'] { width: 100%; }
+  .rf__ok { text-align: center; }
+  .rf [hidden] { display: none; }
+</style>
+
+<script>
+  import { inviaRecensione } from '../lib/recensioni';
+  const form = document.getElementById('rf') as HTMLFormElement;
+  const err = form.querySelector<HTMLElement>('.rf__err')!;
+  const btn = form.querySelector<HTMLButtonElement>('button')!;
+  const ok = document.querySelector<HTMLElement>('.rf__ok')!;
+  const errore = (t: string) => { err.textContent = t; err.hidden = !t; };
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const v = (k: string) => String(d.get(k) || '').trim() || null;
+    const stelle = Number(d.get('stelle'));
+    if (!stelle) { errore('Scegli da una a cinque stelle.'); form.querySelector<HTMLInputElement>('#s5')!.focus(); return; }
+    errore(''); btn.disabled = true;
+    try {
+      if (!v('sito')) await inviaRecensione({ nome: v('nome'), testo: v('testo'), stelle });
+      form.hidden = true; ok.hidden = false; ok.focus();
+    } catch { errore('Invio non riuscito. Riprova tra poco: il testo è rimasto qui.'); btn.disabled = false; }
+  });
+</script>

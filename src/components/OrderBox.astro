@@ -21,6 +21,7 @@ const nota = ((settings as any).notaPagamento || '').replace('{creatrice}', nome
   data-slug={p.slug}
   data-foto={ordinabile(p) ? new URL(urlProdotto(p), Astro.site).href : ''}
   data-ordine={new URL('/ordine/', Astro.site).href}
+  data-condividi={ordinabile(p) && p.codice ? new URL('/ho-comprato/', Astro.site).href : ''}
 >
   {cere.length > 0 && (
     <div class="ob__scelta">
@@ -113,7 +114,7 @@ const nota = ((settings as any).notaPagamento || '').replace('{creatrice}', nome
 
 <script>
   import { aggiungi, SEP } from '../lib/carrello';
-  import { linkOrdine, rigaFoto } from '../lib/ordine';
+  import { linkOrdine, rigaFoto, rigaCondividi } from '../lib/ordine';
   const fmt = (v: number) => 'CHF ' + v.toLocaleString('de-CH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   document.querySelectorAll<HTMLElement>('.ob').forEach((box) => {
     const input = box.querySelector<HTMLInputElement>('.ob__input');
@@ -122,7 +123,7 @@ const nota = ((settings as any).notaPagamento || '').replace('{creatrice}', nome
     const add = box.querySelector<HTMLButtonElement>('.ob__add');
     const done = box.querySelector<HTMLElement>('.ob__done');
     if (!input) return;
-    const { numero = '', modello = '', foto = '', ordine = '' } = box.dataset;
+    const { numero = '', modello = '', foto = '', ordine = '', condividi = '' } = box.dataset;
     let { prezzo = '', nome = '', codice = '', max = '99', slug = '' } = box.dataset;
     let massimo = Math.max(1, Number(max) || 99);
     let p = prezzo === '' ? null : Number(prezzo);
@@ -164,7 +165,8 @@ const nota = ((settings as any).notaPagamento || '').replace('{creatrice}', nome
       if (btn && numero) {
         const msg = modello.split('{nome}').join(nome).split('{codice}').join(codice).split('{quantita}').join(String(q)).split('{totale}').join(tot)
           // con la cera scelta il link mostra insieme confezione e cera
-          + (foto ? rigaFoto(scelta ? linkOrdine(ordine, [{ c: codice, q }]) : foto) : '');
+          + (foto ? rigaFoto(scelta ? linkOrdine(ordine, [{ c: codice, q }]) : foto) : '')
+          + (condividi ? rigaCondividi(condividi, [{ c: codice, q }]) : '');
         btn.href = `https://wa.me/${numero}?text=${encodeURIComponent(msg)}`;
       }
     };

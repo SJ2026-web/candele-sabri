@@ -1,0 +1,117 @@
+---
+// Sezione recensioni: quelle scritte sul sito e, in un riquadro distinto (regole di Google), quelle di Google Maps.
+import Icon from './Icon.astro';
+---
+<section class="section section--white" id="recensioni">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Dicono di noi</p>
+      <h2>Recensioni</h2>
+      <div class="ornament"><Icon name="ornament" /></div>
+      <p class="rc__media" hidden></p>
+      <p class="rc__stato" role="status">Caricamento delle recensioni…</p>
+      <a class="btn" href="/recensione/">Lascia una recensione</a>
+    </div>
+    <div class="rc__lista rc__sito"></div>
+    <p class="rc__piu" hidden><button type="button" class="btn btn--ghost">Mostra altre recensioni</button></p>
+    <div class="rc__google" hidden>
+      <div class="rc__gtesta">
+        <p class="rc__gnome" translate="no">Google Maps</p>
+        <p class="rc__gmedia"></p>
+      </div>
+      <div class="rc__lista"></div>
+      <p class="rc__nota">Le più pertinenti secondo Google, che non verifica le recensioni.</p>
+      <p class="rc__glink"><a class="rc__gtutte" target="_blank" rel="noopener">Vedi tutte</a> · <a class="rc__gscrivi" target="_blank" rel="noopener">Scrivi una recensione su Google</a></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .rc__media { font-family: var(--serif); font-size: 1.5rem; color: var(--inchiostro); margin-bottom: 0.8rem; }
+  .rc__stato { margin-bottom: 1.2rem; }
+  .rc__lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1.1rem; }
+  #recensioni :global(.rc) { background: var(--avorio); border: 1px solid var(--linea); border-radius: var(--r); padding: 1.2rem 1.3rem; overflow-wrap: anywhere; }
+  #recensioni :global(.st) { color: #b8863b; letter-spacing: 0.12em; font-size: 1.15rem; line-height: 1; }
+  #recensioni :global(.st i) { color: #dccfc9; font-style: normal; }
+  #recensioni :global(.rc__testo) { margin: 0.7rem 0 0; white-space: pre-line; }
+  #recensioni :global(.rc__chi) { display: flex; align-items: center; gap: 0.6rem; margin: 0.8rem 0 0; font-size: 0.92rem; }
+  #recensioni :global(.rc__chi img) { width: 32px; height: 32px; border-radius: 50%; }
+  #recensioni :global(.rc__data) { color: #7d6b73; }
+  .rc__piu { text-align: center; margin: 1.6rem 0 0; }
+  .rc__google { margin-top: 2.6rem; padding: 1.4rem; border: 1px solid var(--cipria); border-radius: var(--r); background: #fff; }
+  .rc__gtesta { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
+  .rc__gtesta p { margin: 0; }
+  .rc__gnome { font-weight: 500; color: var(--inchiostro); white-space: nowrap; }
+  .rc__nota { font-size: 0.85rem; color: #7d6b73; margin: 1rem 0 0.3rem; }
+  .rc__glink { margin: 0; }
+  #recensioni [hidden] { display: none; }
+</style>
+
+<script>
+  import { leggiRecensioni } from '../lib/recensioni';
+  const root = document.getElementById('recensioni')!;
+  const q = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const el = (tag: string, cls = '', testo = '') => { const e = document.createElement(tag); e.className = cls; e.textContent = testo; return e; };
+  const link = (testo: string, href: string) => { const a = document.createElement('a'); a.textContent = testo; if (/^https:\/\//.test(href)) a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; };
+  const stelle = (n: number) => {
+    const v = Math.min(5, Math.max(0, Math.round(n)));
+    const s = el('span', 'st', '★'.repeat(v)); s.append(el('i', '', '★'.repeat(5 - v)));
+    s.setAttribute('role', 'img'); s.setAttribute('aria-label', `${v} ${v === 1 ? 'stella' : 'stelle'} su 5`);
+    return s;
+  };
+  const num = (v: number) => v.toLocaleString('it-CH', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const quante = (n: number) => `${n} ${n === 1 ? 'recensione' : 'recensioni'}`;
+
+  const sito = async () => {
+    const stato = q('.rc__stato');
+    try {
+      const tutte = await leggiRecensioni();
+      if (!tutte.length) { stato.textContent = 'Hai provato una nostra creazione? Raccontaci com’è andata.'; return; }
+      stato.hidden = true;
+      const media = tutte.reduce((n, r) => n + r.stelle, 0) / tutte.length;
+      const m = q('.rc__media'); m.hidden = false;
+      m.append(stelle(media), ` ${num(media)} su 5 · ${quante(tutte.length)}`);
+      const lista = q('.rc__sito'), piu = q('.rc__piu');
+      let viste = 0;
+      const altre = () => {
+        for (const r of tutte.slice(viste, viste + 6)) {
+          const c = el('article', 'rc'); c.append(stelle(r.stelle));
+          if (r.testo) c.append(el('p', 'rc__testo', r.testo));
+          const chi = el('p', 'rc__chi'); chi.append(el('strong', '', r.nome || 'Cliente'), el('span', 'rc__data', new Date(r.creata).toLocaleDateString('it-CH', { month: 'long', year: 'numeric' })));
+          c.append(chi); lista.append(c);
+        }
+        viste += 6; piu.hidden = viste >= tutte.length;
+      };
+      piu.querySelector('button')!.addEventListener('click', altre);
+      altre();
+    } catch { stato.textContent = 'Le recensioni non si caricano in questo momento.'; }
+  };
+
+  const google = async () => {
+    try {
+      const d = await (await fetch('/api/recensioni-google')).json();
+      if (!d.attivo) return;
+      const box = q('.rc__google');
+      if (d.media) q('.rc__gmedia').append(stelle(d.media), ` ${num(d.media)} su 5 · ${quante(d.totale)}`);
+      for (const r of d.recensioni) {
+        const c = el('article', 'rc');
+        const chi = el('p', 'rc__chi');
+        if (/^https:\/\//.test(r.foto)) { const i = document.createElement('img'); i.src = r.foto; i.alt = ''; i.referrerPolicy = 'no-referrer'; chi.append(i); }
+        chi.append(link(r.nome, r.profilo), el('span', 'rc__data', r.quando));
+        c.append(stelle(r.stelle), chi);
+        if (r.testo) c.append(el('p', 'rc__testo', r.testo));
+        if (r.url) { const p = el('p', 'rc__chi'); p.append(link('Apri su Google Maps', r.url)); c.append(p); }
+        box.querySelector('.rc__lista')!.append(c);
+      }
+      const t = q<HTMLAnchorElement>('.rc__gtutte'); t.href = d.url || d.scrivi;
+      q<HTMLAnchorElement>('.rc__gscrivi').href = d.scrivi;
+      box.hidden = false;
+    } catch { /* la parte Google resta nascosta */ }
+  };
+
+  const carica = () => { sito(); google(); };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { io.disconnect(); carica(); } }, { rootMargin: '300px' });
+    io.observe(root);
+  } else carica();
+</script>

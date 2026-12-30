@@ -8,6 +8,9 @@ Catalogo online di **Intrecci d’Essenze** – *Creazioni in cera di soia* (Sab
 - **Hosting:** GitHub + Vercel, dominio intreccidessenze.com
 - **Ordini:** pulsante “Ordina su WhatsApp” con messaggio precompilato, verso il numero della creatrice del prodotto. Nessun pagamento online. Il messaggio contiene il link alle foto: la scheda del prodotto, oppure la pagina `/ordine/` con il riepilogo di più creazioni.
 
+- **Recensioni:** modulo su `/recensione/` (link da condividere), salvate nel database Supabase `intrecci-dessenze`, tabella `recensioni`. Compaiono in homepage solo con `approvata = true`.
+- **Condivisione:** ogni messaggio d’ordine contiene il link `/ho-comprato/` (“Guarda cosa ho comprato”).
+
 ## Comandi
 
 ```bash

@@ -12,4 +12,7 @@ export const leggiOrdine = (p: string): { codici: string[]; q: number }[] =>
     return m && Number(m[2]) > 0 ? [{ codici: m[1].split('~'), q: Number(m[2]) }] : [];
   });
 
+/** Link “Guarda cosa ho comprato”: resta nella chat del cliente, che può inoltrarlo agli amici. */
+export const rigaCondividi = (pagina: string, voci: VoceOrdine[]) => `\n\nCondividi il tuo ordine con gli amici: ${linkOrdine(pagina, voci)}`;
+
 export const rigaFoto = (url: string) => `\nFoto: ${url}`;

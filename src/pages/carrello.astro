@@ -83,7 +83,7 @@ const nota = (settings as any).notaPagamento || '';
 
 <script>
   import { leggi, salva, fmt, scorta, inCarrello, SEP } from '../lib/carrello';
-  import { linkOrdine } from '../lib/ordine';
+  import { linkOrdine, rigaCondividi } from '../lib/ordine';
   type Voce = { nome: string; codice: string; prezzo: number; img: string; url: string; cr: string; max: number; ord: boolean };
   const root = document.getElementById('cart')!;
   const catalogo: Record<string, Voce> = JSON.parse(root.dataset.catalogo || '{}');
@@ -129,7 +129,7 @@ const nota = (settings as any).notaPagamento || '';
       const foto = sola
         ? new URL(catalogo[perCr[cr][0].s].url, sito).href
         : linkOrdine(new URL('/ordine/', sito).href, perCr[cr].map((r) => ({ c: catalogo[r.s].codice, q: r.q })));
-      const msg = `Buongiorno, vorrei ordinare questi prodotti:\n${righeMsg.join('\n')}\n\nTotale: ${fmt(sub)}\n${sola ? 'Foto' : 'Foto dell’ordine'}: ${foto}\n\nSono disponibili? Grazie!`;
+      const msg = `Buongiorno, vorrei ordinare questi prodotti:\n${righeMsg.join('\n')}\n\nTotale: ${fmt(sub)}\n${sola ? 'Foto' : 'Foto dell’ordine'}: ${foto}\n\nSono disponibili? Grazie!${rigaCondividi(new URL('/ho-comprato/', sito).href, perCr[cr].map((r) => ({ c: catalogo[r.s].codice, q: r.q })))}`;
       const btn = c.numero
         ? `<a class="btn btn--wa" href="https://wa.me/${c.numero}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${waIcon}Invia richiesta</a>
            <p class="grp__hint">${esc(notaBase.replace('{creatrice}', c.nome))}</p>`
