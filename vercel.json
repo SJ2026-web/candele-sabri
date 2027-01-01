@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    { "source": "/cere-da-sciogliere/mini-pasticceria{/}?", "destination": "/cere-da-sciogliere/cocco-lime-quadrotti-glitter/", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",
