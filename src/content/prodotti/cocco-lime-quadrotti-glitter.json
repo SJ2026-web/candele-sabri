@@ -1,5 +1,5 @@
 {
-  "nome": "Mini pasticceria",
+  "nome": "Cocco lime – quadrotti glitter",
   "categoria": "cere",
   "creatrice": "sabrina",
   "codice": "S-WAX-013",
@@ -11,12 +11,12 @@
   "disponibilita": "disponibile",
   "foto": [
     {
-      "immagine": "/images/prodotti/mini-pasticceria-1-soffioni.webp",
-      "alt": "Wax melt Mini pasticceria in cera di soia, quadrotto giallo decorato con glitter"
+      "immagine": "/images/prodotti/cocco-lime-quadrotti-glitter-1-soffioni.webp",
+      "alt": "Wax melt Cocco lime in cera di soia, quadrotto giallo decorato con glitter"
     },
     {
-      "immagine": "/images/prodotti/mini-pasticceria-2-soffioni.webp",
-      "alt": "Scatola rossa con finestra a cuore contenente 3 wax melt Mini pasticceria gialli"
+      "immagine": "/images/prodotti/cocco-lime-quadrotti-glitter-2-soffioni.webp",
+      "alt": "Scatola rossa con finestra a cuore contenente 3 wax melt Cocco lime a quadrotto, gialli con glitter"
     }
   ],
   "nuovo": true,
