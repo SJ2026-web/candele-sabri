@@ -1,5 +1,5 @@
 ---
-import RigaWaxMelt from '../../components/RigaWaxMelt.astro';
+import RigaInvito from '../../components/RigaInvito.astro';
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import ProductGrid from '../../components/ProductGrid.astro';
@@ -20,7 +20,9 @@ const desc = `${c.titolo} in cera di soia fatte a mano da Intrecci d’Essenze. 
     <CatNav attiva={c.id} />
   </PageHead>
   <section class="wrap" style="padding-bottom: 5rem">
-    {c.id === 'candele' && <RigaWaxMelt />}
+    {c.id === 'candele' && <RigaInvito domanda="Cerchi un profumo più intenso?" invito="Prova i nostri Wax Melt" href="/cere-da-sciogliere/" />}
+    {c.id === 'cere' && <RigaInvito domanda="Non hai il diffusore?" invito="Scopri i nostri set regalo" href="/confezioni-regalo/" />}
     <ProductGrid items={items} />
+    {c.id === 'cere' && <div style="margin-top: 2.5rem"><RigaInvito domanda="Cerchi l’atmosfera?" invito="Scopri le nostre candele" href="/candele/" /></div>}
   </section>
 </Base>

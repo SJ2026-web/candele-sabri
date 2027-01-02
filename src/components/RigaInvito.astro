@@ -1,7 +1,9 @@
 ---
-// Invito ai Wax Melt, mostrato nelle pagine delle candele.
+// Riquadro con una domanda e un link a un’altra categoria.
+interface Props { domanda: string; invito: string; href: string }
+const { domanda, invito, href } = Astro.props;
 ---
-<p class="rwm">Cerchi un profumo più intenso? <a href="/cere-da-sciogliere/">Prova i nostri Wax Melt</a></p>
+<p class="rwm">{domanda} <a href={href}>{invito}</a></p>
 <style>
   .rwm { max-width: 420px; margin: 0 auto 1.5rem; padding: 0.85rem 1.1rem; text-align: center; background: #f7e9ea; border: 1px solid var(--cipria); border-radius: var(--r-sm); color: var(--inchiostro); }
   .rwm a { font-weight: 500; white-space: nowrap; }

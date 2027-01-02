@@ -1,5 +1,5 @@
 ---
-import RigaWaxMelt from '../../components/RigaWaxMelt.astro';
+import RigaInvito from '../../components/RigaInvito.astro';
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Icon from '../../components/Icon.astro';
@@ -71,7 +71,8 @@ const ld: Record<string, unknown> = {
       <h1>{p.nome}</h1>
       <p class="pd__price"><Prezzo p={p} /></p>
       <p class:list={['pd__av', (p.stato === 'esaurito' || p.stato === 'abreve') && 'is-off', p.stato === 'ordinazione' && 'is-order']}>{etichettaStato(p, true)}</p>
-      {p.categoria === 'candele' && <RigaWaxMelt />}
+      {p.categoria === 'candele' && <RigaInvito domanda="Cerchi un profumo più intenso?" invito="Prova i nostri Wax Melt" href="/cere-da-sciogliere/" />}
+      {p.categoria === 'cere' && <RigaInvito domanda="Non hai il diffusore?" invito="Scopri i nostri set regalo" href="/confezioni-regalo/" />}
 
       {p.descrizione && <div class="pd__desc">{p.descrizione.split(/\n{2,}/).map((t) => <p>{t}</p>)}</div>}
 
