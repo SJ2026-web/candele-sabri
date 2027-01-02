@@ -1,0 +1,25 @@
+---
+// Riquadro della homepage che invita a scoprire i Wax Melt.
+---
+<div class="wm reveal">
+  <a class="wm__img" href="/cere-da-sciogliere/" tabindex="-1" aria-hidden="true">
+    <img src="/images/prodotti/eskimo-kiss-margherite-rosa-2-soffioni.webp" alt="" loading="lazy" width="900" height="900" />
+  </a>
+  <div class="wm__body">
+    <p class="eyebrow">Wax Melt</p>
+    <h2>Vuoi profumare tutta la stanza?</h2>
+    <p>La candela crea l’atmosfera, il Wax Melt riempie l’ambiente di profumo. Sciogliendosi nel diffusore, la cera libera la sua fragranza e la diffonde nella stanza.</p>
+    <a class="btn" href="/cere-da-sciogliere/">Scopri i Wax Melt</a>
+    <p class="wm__nota">Non hai il diffusore? <a href="/confezioni-regalo/">Lo trovi nei nostri set regalo</a></p>
+  </div>
+</div>
+<style>
+  .wm { display: grid; grid-template-columns: 1fr 1fr; margin-top: 2.5rem; background: var(--avorio); border: 1px solid var(--linea); border-radius: var(--r); overflow: hidden; }
+  .wm__img { display: block; min-height: 100%; }
+  .wm__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .wm__body { padding: clamp(1.8rem, 4vw, 3.2rem); text-align: center; align-self: center; }
+  .wm__body h2 { margin-bottom: 0.8rem; }
+  .wm__body .btn { margin-top: 0.6rem; }
+  .wm__nota { font-size: 0.92rem; margin: 1.2rem 0 0; }
+  @media (max-width: 760px) { .wm { grid-template-columns: 1fr; } .wm__img { aspect-ratio: 1; } }
+</style>

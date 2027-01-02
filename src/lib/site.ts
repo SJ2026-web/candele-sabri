@@ -27,7 +27,7 @@ export interface Categoria {
 const base: Record<CategoriaId, Omit<Categoria, 'titolo' | 'intro' | 'immagine'>> = {
   candele: { id: 'candele', slug: 'candele', breve: 'Candele', singolare: 'Candela', sigla: 'CAN' },
   tart: { id: 'tart', slug: 'tart-per-armadi', breve: 'Tart per armadi', singolare: 'Tart per armadi', sigla: 'TAR' },
-  cere: { id: 'cere', slug: 'cere-da-sciogliere', breve: 'Cere da sciogliere', singolare: 'Cera da sciogliere', sigla: 'WAX' },
+  cere: { id: 'cere', slug: 'cere-da-sciogliere', breve: 'Wax Melt', singolare: 'Cera da sciogliere', sigla: 'WAX' },
   regalo: { id: 'regalo', slug: 'confezioni-regalo', breve: 'Confezioni regalo', singolare: 'Confezione regalo', sigla: 'REG' },
 };
 
