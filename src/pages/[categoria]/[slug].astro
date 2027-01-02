@@ -104,7 +104,7 @@ const ld: Record<string, unknown> = {
   {correlati.length > 0 && (
     <section class="section">
       <div class="wrap">
-        <div class="section-head"><h2>Altre {cat.breve.toLowerCase()}</h2><div class="ornament"><Icon name="ornament" /></div></div>
+        <div class="section-head"><h2>{cat.id === 'cere' ? 'Altri Wax Melt' : `Altre ${cat.breve.toLowerCase()}`}</h2><div class="ornament"><Icon name="ornament" /></div></div>
         <div class="grid">{correlati.map((x) => <ProductCard p={x} />)}</div>
       </div>
     </section>
