@@ -57,6 +57,8 @@ export interface Prodotto {
   quantita: number | null;
   /** mostra “Disponibilità limitata” quando la quantità non è indicata */
   limitata: boolean;
+  /** testo al posto di “Non disponibile” quando il prodotto è esaurito (es. “Diffusore terminato”) */
+  testoEsaurito: string;
   nuovo: boolean;
   pubblicato: boolean;
   archiviato: boolean;
@@ -89,6 +91,7 @@ export const tutti: Prodotto[] = Object.entries(files).map(([path, mod]) => {
     foto: (Array.isArray(d.foto) ? d.foto : []).filter((f: any) => f && f.immagine),
     quantita: num(d.quantita),
     limitata: !!d.limitata,
+    testoEsaurito: String(d.testoEsaurito || ''),
     stato: (num(d.quantita) !== null
       ? (num(d.quantita)! > 0 ? 'disponibile' : 'abreve')
       : ['disponibile', 'ordinazione', 'esaurito'].includes(d.disponibilita) ? d.disponibilita : d.disponibile === false ? 'esaurito' : 'disponibile') as Prodotto['stato'],
@@ -171,7 +174,7 @@ export const etichettaStato = (p: Prodotto, lunga = false) =>
   p.stato === 'abreve' ? 'Disponibile a breve'
   : p.stato === 'ordinazione'
     ? lunga && tempiOrdinazione ? `Su ordinazione · pronto in ${tempiOrdinazione}` : 'Su ordinazione'
-  : p.stato === 'esaurito' ? (lunga ? 'Al momento non disponibile' : 'Non disponibile')
+  : p.stato === 'esaurito' ? p.testoEsaurito || (lunga ? 'Al momento non disponibile' : 'Non disponibile')
   : p.quantita !== null ? (p.quantita === 1 ? 'Disponibile l’ultimo pezzo' : `Disponibili ultimi ${p.quantita} pezzi`)
   : p.limitata ? 'Disponibilità limitata'
   : 'Disponibile';

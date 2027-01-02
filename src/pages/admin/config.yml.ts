@@ -86,6 +86,7 @@ export const GET: APIRoute = () => {
           f('descrizione', TX('Descrizione (facoltativa)', { required: false })),
           f('disponibilita', { label: 'Disponibilità', widget: 'select', default: 'disponibile', options: [{ label: 'Disponibile (pronto)', value: 'disponibile' }, { label: 'Su ordinazione', value: 'ordinazione' }, { label: 'Esaurito (non ordinabile)', value: 'esaurito' }] }),
           f('quantita', { label: 'Pezzi disponibili', widget: 'number', value_type: 'int', min: 0, required: false, hint: 'Vuoto = non gestita. 0 = “Disponibile a breve”. Con un numero compare “Disponibili ultimi N pezzi”.' }),
+          f('testoEsaurito', { label: 'Testo quando è esaurito (facoltativo)', widget: 'string', required: false, hint: 'Compare al posto di “Non disponibile”, ad esempio “Diffusore terminato”.' }),
           f('limitata', { label: 'Disponibilità limitata', widget: 'boolean', default: false, required: false, hint: 'Se non c’è la quantità, mostra “Disponibilità limitata” invece di “Disponibile”.' }),
           f('nuovo', { label: 'Mostra tra le “Nuove creazioni” in homepage', widget: 'boolean', default: true, required: false }),
           f('pubblicato', { label: 'Pubblicato sul sito', widget: 'boolean', default: true, hint: 'Spento = bozza, non visibile.' }),
