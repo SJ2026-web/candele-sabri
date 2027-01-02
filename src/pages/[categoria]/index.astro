@@ -1,4 +1,5 @@
 ---
+import RigaWaxMelt from '../../components/RigaWaxMelt.astro';
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import ProductGrid from '../../components/ProductGrid.astro';
@@ -19,6 +20,7 @@ const desc = `${c.titolo} in cera di soia fatte a mano da Intrecci d’Essenze. 
     <CatNav attiva={c.id} />
   </PageHead>
   <section class="wrap" style="padding-bottom: 5rem">
+    {c.id === 'candele' && <RigaWaxMelt />}
     <ProductGrid items={items} />
   </section>
 </Base>
